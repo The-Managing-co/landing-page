@@ -1,17 +1,15 @@
+
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+
+const LAUNCH_DATE = new Date(
+  '2027-01-01T00:00:00+05:30'
+).getTime();
 
 export default function Commingsoon() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [email, setEmail] = useState('');
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
-  // Live Countdown Timer
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -19,333 +17,340 @@ export default function Commingsoon() {
     seconds: 0,
   });
 
+  // ================= COUNTDOWN =================
+
   useEffect(() => {
-    // Target date: Upcoming 1st January (00:00:00)
-    const now = new Date();
-    const targetYear = now.getFullYear();
-    let targetDate = new Date(targetYear, 0, 1, 0, 0, 0);
-    if (now.getTime() >= targetDate.getTime()) {
-      targetDate = new Date(targetYear + 1, 0, 1, 0, 0, 0);
-    }
-
     const updateCountdown = () => {
-      const currentTime = new Date().getTime();
-      const distance = targetDate.getTime() - currentTime;
+      const distance = Math.max(
+        0,
+        LAUNCH_DATE - Date.now()
+      );
 
-      if (distance > 0) {
-        setTimeLeft({
-          days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-          minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-          seconds: Math.floor((distance % (1000 * 60)) / 1000),
-        });
-      } else {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-      }
+      setTimeLeft({
+        days: Math.floor(distance / 86400000),
+        hours: Math.floor((distance / 3600000) % 24),
+        minutes: Math.floor((distance / 60000) % 60),
+        seconds: Math.floor((distance / 1000) % 60),
+      });
     };
 
     updateCountdown();
+    setMounted(true);
+
     const interval = setInterval(updateCountdown, 1000);
 
     return () => clearInterval(interval);
   }, []);
 
-  // 3D Canvas Globe Logic (Matching Hero Section)
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let animationFrameId: number;
-    let width = 0;
-    let height = 0;
-
-    const resizeCanvas = () => {
-      if (!canvas.parentElement) return;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
-    };
-
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    // Geographic continents model
-    const isContinent = (latRad: number, lonRad: number): boolean => {
-      const lat = (latRad * 180) / Math.PI;
-      let lon = (lonRad * 180) / Math.PI;
-      while (lon > 180) lon -= 360;
-      while (lon < -180) lon += 360;
-
-      // North America
-      if (lat >= 54 && lat <= 72 && lon >= -168 && lon <= -130) return true;
-      if (lat >= 48 && lat <= 72 && lon >= -130 && lon <= -55) return true;
-      if (lat >= 25 && lat < 48 && lon >= -125 && lon <= -67) return true;
-      if (lat >= 15 && lat < 32 && lon >= -117 && lon <= -86) return true;
-      if (lat >= 7 && lat < 18 && lon >= -92 && lon <= -77) return true;
-
-      // South America
-      if (lat >= 0 && lat <= 13 && lon >= -80 && lon <= -50) return true;
-      if (lat >= -20 && lat < 0 && lon >= -76 && lon <= -35) return true;
-      if (lat >= -56 && lat < -20 && lon >= -75 && lon <= -48) return true;
-
-      // Europe
-      if (lat >= 50 && lat <= 60 && lon >= -10 && lon <= 2) return true;
-      if (lat >= 36 && lat <= 70 && lon >= -10 && lon <= 60) return true;
-
-      // Africa
-      if (lat >= -35 && lat <= 37 && lon >= -18 && lon <= 51) return true;
-
-      // Asia
-      if (lat >= 8 && lat <= 35 && lon >= 65 && lon <= 92) return true; // India
-      if (lat >= 15 && lat <= 55 && lon >= 92 && lon <= 135) return true; // East Asia
-      if (lat >= -10 && lat <= 20 && lon >= 95 && lon <= 145) return true; // SE Asia
-
-      // Australia
-      if (lat >= -40 && lat <= -11 && lon >= 113 && lon <= 154) return true;
-
-      return false;
-    };
-
-    interface GlobeDot {
-      lat: number;
-      lon: number;
-      isLand: boolean;
-      twinkle: number;
-      isBeacon: boolean;
-    }
-
-    const dots: GlobeDot[] = [];
-    const latSteps = 70;
-    for (let i = 0; i <= latSteps; i++) {
-      const lat = (Math.PI * i) / latSteps - Math.PI / 2;
-      const radiusAtLat = Math.cos(lat);
-      const lonSteps = Math.max(1, Math.round(140 * radiusAtLat));
-      for (let j = 0; j < lonSteps; j++) {
-        const lon = (2 * Math.PI * j) / lonSteps - Math.PI;
-        const land = isContinent(lat, lon);
-        const isBeacon = land && Math.random() < 0.015;
-        dots.push({
-          lat,
-          lon,
-          isLand: land,
-          twinkle: Math.random() * Math.PI * 2,
-          isBeacon,
-        });
-      }
-    }
-
-    let rotationAngle = 0;
-
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      rotationAngle += 0.003;
-      const globeRadius = Math.min(width * 0.44, height * 0.48, 430);
-      const centerX = width / 2;
-      const centerY = height * 0.62;
-
-      dots.forEach((dot) => {
-        const rotLon = dot.lon + rotationAngle;
-        const x3d = globeRadius * Math.cos(dot.lat) * Math.sin(rotLon);
-        const y3d = -globeRadius * Math.sin(dot.lat);
-        const z3d = globeRadius * Math.cos(dot.lat) * Math.cos(rotLon);
-
-        if (z3d <= 0) return; // back-face culling
-
-        const perspective = 900 / (900 + z3d);
-        const screenX = centerX + x3d * perspective;
-        const screenY = centerY + y3d * perspective;
-
-        // Bottom Horizon Fade Effect
-        const horizonFade = Math.max(0, Math.min(1, (height * 0.95 - screenY) / (height * 0.4)));
-        const depthAlpha = (z3d / globeRadius) * horizonFade;
-
-        if (depthAlpha <= 0.01) return;
-
-        ctx.beginPath();
-        if (dot.isLand) {
-          ctx.arc(screenX, screenY, Math.max(0.8, 1.7 * perspective), 0, Math.PI * 2);
-          if (dot.isBeacon) {
-            ctx.fillStyle = `rgba(212, 255, 50, ${Math.min(1, depthAlpha * 1.5)})`;
-          } else {
-            ctx.fillStyle = `rgba(255, 255, 255, ${depthAlpha * 0.95})`;
-          }
-        } else {
-          ctx.arc(screenX, screenY, Math.max(0.4, 0.9 * perspective), 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(56, 189, 248, ${depthAlpha * 0.22})`;
-        }
-        ctx.fill();
-      });
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      window.removeEventListener('resize', resizeCanvas);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 16;
-    setMousePos({ x, y });
-  };
-
-  const handleWaitlistSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    setIsSubmitted(true);
-  };
+  const countdown = [
+    { label: 'Days', value: timeLeft.days },
+    { label: 'Hours', value: timeLeft.hours },
+    { label: 'Minutes', value: timeLeft.minutes },
+    { label: 'Seconds', value: timeLeft.seconds },
+  ];
 
   return (
     <div
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      className="relative w-full min-h-screen overflow-hidden bg-[#020617] text-white selection:bg-cyan-500 selection:text-black flex flex-col justify-between font-sans"
-      style={{ fontFamily: 'var(--font-sans), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}
+      className="
+        relative isolate flex min-h-[100svh]
+        w-full flex-col overflow-hidden
+        bg-[#0B0B0B] font-sans text-[#F5F3ED]
+        selection:bg-[#E9CA32] selection:text-black
+      "
     >
-      {/* ================= ATMOSPHERIC COLOR GRADIENTS (MATCHING HERO) ================= */}
-      
-      {/* 1. Deep Space Cosmic Navy at Top */}
+
+      {/* =========================================
+          SEAMLESS BLACK & GRAPHITE BACKGROUND
+      ========================================= */}
+
       <div
-        className="absolute inset-0 pointer-events-none"
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute inset-0 -z-20
+        "
         style={{
-          background: 'radial-gradient(ellipse 110% 75% at 50% 36%, #004cb8 0%, #012b82 28%, #011448 60%, #01061b 100%)',
+          background: `
+            radial-gradient(
+              ellipse at 85% 0%,
+              #292929 0%,
+              transparent 75%
+            ),
+            radial-gradient(
+              ellipse at 50% 110%,
+              rgba(224, 184, 26, 0.12) 0%,
+              transparent 48%
+            ),
+            #0B0B0B
+          `,
         }}
       />
 
-      {/* 2. Vibrant Electric Blue Radiance Core behind Globe */}
-      <div
-        className="absolute top-[35%] left-1/2 -translate-x-1/2 w-[1100px] h-[750px] pointer-events-none opacity-95 blur-[85px]"
-        style={{
-          background: 'radial-gradient(circle, rgba(0, 155, 255, 0.95) 0%, rgba(2, 132, 199, 0.65) 42%, rgba(3, 105, 161, 0.3) 68%, transparent 85%)',
-          transform: `translate3d(calc(-50% + ${mousePos.x * 0.4}px), ${mousePos.y * 0.4}px, 0)`,
-        }}
-      />
+      {/* =========================================
+          GOLDEN PLANETARY HORIZON
+          Pure CSS — No SVG Filter Clipping
+      ========================================= */}
 
-      {/* 3. Luminous Cyan-Blue Horizon Arc across lower half */}
       <div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[190%] h-[62%] pointer-events-none opacity-100 blur-[45px]"
-        style={{
-          background: 'radial-gradient(ellipse 78% 52% at 50% 88%, #00b4d8 0%, #0284c7 42%, rgba(2, 132, 199, 0.3) 78%, transparent 100%)',
-        }}
-      />
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute
+          inset-0 -z-10
+        "
+      >
 
-      {/* 4. Atmospheric Sky-to-Bottom Horizon Transition */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-72 pointer-events-none"
-        style={{
-          background: 'linear-gradient(180deg, transparent 0%, rgba(0, 160, 255, 0.15) 25%, rgba(56, 189, 248, 0.45) 55%, rgba(2, 6, 23, 0.9) 100%)',
-        }}
-      />
+        {/* Planet and atmospheric glow */}
+        <div
+          className="
+            absolute left-1/2 top-[88%]
+            h-[85%] w-[170%]
+            -translate-x-1/2 rounded-[50%]
+            sm:top-[85%] sm:w-[145%]
+          "
+          style={{
+            background: `
+              radial-gradient(
+                ellipse at 50% 0%,
+                #302711 0%,
+                #1C190F 12%,
+                #14120D 25%,
+                #0B0B0B 55%,
+                #080808 100%
+              )
+            `,
 
-      {/* ================= 3D DOTTED GLOBE CANVAS ================= */}
-      <div className="absolute inset-0 z-10 pointer-events-none flex items-center justify-center">
-        <canvas ref={canvasRef} className="w-full h-full block" />
+            borderTop: '1.5px solid #E9CA32',
+
+            boxShadow: `
+              0 -3px 8px -2px
+                rgba(255, 224, 70, 0.75),
+
+              0 -8px 20px -4px
+                rgba(255, 210, 35, 0.50),
+
+              0 -20px 50px -8px
+                rgba(225, 184, 28, 0.30),
+
+              0 -40px 90px -15px
+                rgba(225, 184, 28, 0.14)
+            `,
+          }}
+        />
+
       </div>
 
-      {/* ================= TOP NAVIGATION / BRAND BAR ================= */}
-      <header className="relative z-30  max-w-[1020px] mx-auto px-4 sm:px-6 py-6 flex items-center justify-between">
-     
-         <img className='contain' src="logo.svg" alt="logo" width={200} height={20} />
-      
+      {/* =========================================
+          HEADER
+      ========================================= */}
+
+      <header
+        className="
+          relative z-10 flex w-full
+          items-center justify-center
+          px-6 py-8 sm:py-12
+        "
+      >
+        <img
+          src="/logo.svg"
+          alt="The Managing Co."
+          width={210}
+          height={40}
+          className="
+            h-auto w-[170px]
+            object-contain sm:w-[210px]
+          "
+        />
       </header>
 
-      {/* ================= MAIN COMING SOON CONTENT ================= */}
-      <main className="relative z-20 w-full max-w-[1020px] mx-auto px-4 sm:px-6 flex flex-col items-center text-center my-auto py-8 sm:py-12">
-        
-        {/* Top Announcement Pill */}
-        <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-md text-xs sm:text-[13px] text-slate-200 mb-6 shadow-sm">
-          <span className="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-[#1c2854] border border-white/20 text-white tracking-wide">
-            Private Beta
+      {/* =========================================
+          MAIN CONTENT
+      ========================================= */}
+
+      <main
+        className="
+          relative z-10 mx-auto flex w-full
+          max-w-5xl flex-1 flex-col
+          items-center justify-center
+          px-5 pb-28 pt-10 text-center
+          sm:px-6 sm:pb-32
+        "
+      >
+
+        {/* Status */}
+        <div
+          className="
+            mb-7 flex items-center gap-3
+            text-[10px] font-medium uppercase
+            tracking-[0.3em] text-[#A3A3A3]
+          "
+        >
+          <span className="relative flex h-1.5 w-1.5">
+
+            <span
+              className="
+                absolute inline-flex h-full w-full
+                animate-ping rounded-full
+                bg-[#E9CA32] opacity-50
+                motion-reduce:animate-none
+              "
+            />
+
+            <span
+              className="
+                relative inline-flex h-1.5 w-1.5
+                rounded-full bg-[#E9CA32]
+              "
+            />
+
           </span>
-          <span className="text-slate-200">
-            Next-Gen Autonomous Agent Orchestration
-          </span>
-          <span className="text-white text-sm leading-none">›</span>
+
+          A New Chapter Begins
         </div>
 
-        {/* Hero Heading */}
-        <h1 className="max-w-3xl text-4xl sm:text-6xl md:text-[68px] font-normal tracking-[-0.015em] text-white leading-[1.1] mb-5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
-          Something extraordinary <br />
-          <span className="bg-gradient-to-r from-white via-slate-100 to-sky-200 bg-clip-text text-transparent">
-            is on the horizon.
+        {/* Brand headline */}
+        <h1
+          className="
+            text-[clamp(2.5rem,6.5vw,6rem)]
+            font-medium leading-[1.02]
+            tracking-[-0.055em]
+          "
+        >
+          We build digital.
+
+          <span className="mt-1 block text-[#E9CA32]">
+            We build what&apos;s next.
           </span>
         </h1>
 
-        {/* Subtitle */}
-        <p className="max-w-lg text-sm sm:text-base md:text-[17px] text-slate-300 font-normal leading-relaxed mb-8 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
-          We&apos;re putting the finishing touches on our intelligent workforce platform. Join the exclusive waitlist for early access and zero-friction onboarding.
+        {/* Description */}
+        <p
+          className="
+            mt-6 max-w-lg text-sm
+            leading-relaxed text-[#A3A3A3]
+            sm:text-base
+          "
+        >
+          An independent technology and creative company.
+          <br className="hidden sm:block" />
+          Building products, brands and digital experiences.
         </p>
 
-        {/* ================= LIVE COUNTDOWN TIMER ================= */}
-        <div className="flex items-center gap-2 sm:gap-4 mb-9">
-          
-          {/* Days */}
-          <div className="flex flex-col items-center justify-center w-16 sm:w-20 h-16 sm:h-20 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-md shadow-lg">
-            <span className="text-xl sm:text-3xl font-bold tracking-tight text-white ">
-              {String(timeLeft.days).padStart(2, '0')}
-            </span>
-            <span className="text-[10px] sm:text-[11px] font-medium text-white ">
-              Days
-            </span>
-          </div>
+        {/* =========================================
+            LAUNCH DATE
+        ========================================= */}
 
-          <span className="text-xl sm:text-2xl font-bold text-white/40 pb-3">:</span>
+        <div className="mt-10">
 
-          {/* Hours */}
-          <div className="flex flex-col items-center justify-center w-16 sm:w-20 h-16 sm:h-20 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-md shadow-lg">
-            <span className="text-xl sm:text-3xl font-bold tracking-tight text-white ">
-              {String(timeLeft.hours).padStart(2, '0')}
-            </span>
-            <span className="text-[10px] sm:text-[11px] font-medium text-white uppercase tracking-wider mt-0.5">
-              Hours
-            </span>
-          </div>
+          <p
+            className="
+              text-[10px] font-medium uppercase
+              tracking-[0.3em] text-[#A3A3A3]
+            "
+          >
+            Official Launch
+          </p>
 
-          <span className="text-xl sm:text-2xl font-bold text-white/40 pb-3">:</span>
-
-          {/* Minutes */}
-          <div className="flex flex-col items-center justify-center w-16 sm:w-20 h-16 sm:h-20 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-md shadow-lg">
-            <span className="text-xl sm:text-3xl font-bold tracking-tight text-white ">
-              {String(timeLeft.minutes).padStart(2, '0')}
-            </span>
-            <span className="text-[10px] sm:text-[11px] font-medium text-white uppercase tracking-wider mt-0.5">
-              Mins
-            </span>
-          </div>
-
-          <span className="text-xl sm:text-2xl font-bold text-white/40 pb-3">:</span>
-
-          {/* Seconds */}
-          <div className="flex flex-col items-center justify-center w-16 sm:w-20 h-16 sm:h-20 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-md shadow-lg">
-            <span className="text-xl sm:text-3xl font-bold tracking-tight text-[#d4ff32] ">
-              {String(timeLeft.seconds).padStart(2, '0')}
-            </span>
-            <span className="text-[10px] sm:text-[11px] font-medium text-white uppercase tracking-wider mt-0.5">
-              Secs
-            </span>
-          </div>
+          <time
+            dateTime="2027-01-01T00:00:00+05:30"
+            className="
+              mt-3 block text-sm font-medium
+              uppercase tracking-[0.18em]
+              text-[#F5F3ED] sm:text-base
+            "
+          >
+            01 January 2027
+          </time>
 
         </div>
 
+        {/* =========================================
+            MINIMAL COUNTDOWN
+        ========================================= */}
 
+        <div
+          role="timer"
+          aria-label="Countdown to launch"
+          className="
+            mt-8 grid grid-cols-4
+            gap-5 sm:gap-12
+          "
+        >
+          {countdown.map((item, index) => (
+            <div
+              key={item.label}
+              className="
+                relative flex flex-col items-center
+              "
+            >
+
+              <span
+                className={`
+                  text-3xl font-light
+                  tabular-nums tracking-tight
+                  sm:text-5xl md:text-6xl
+
+                  ${
+                    index === 3
+                      ? 'text-[#E9CA32]'
+                      : 'text-[#F5F3ED]'
+                  }
+                `}
+              >
+                {mounted
+                  ? String(item.value).padStart(2, '0')
+                  : '--'}
+              </span>
+
+              <span
+                className="
+                  mt-3 text-[8px] uppercase
+                  tracking-[0.15em]
+                  text-[#A3A3A3]
+                  sm:text-[10px]
+                "
+              >
+                {item.label}
+              </span>
+
+              {index !== countdown.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="
+                    absolute -right-3 top-1
+                    text-xl font-light text-white/20
+                    sm:-right-7 sm:top-2 sm:text-3xl
+                  "
+                >
+                  :
+                </span>
+              )}
+
+            </div>
+          ))}
+        </div>
 
       </main>
 
-   
+      {/* =========================================
+          FOOTER
+      ========================================= */}
+
+      <footer
+        className="
+          relative z-10 flex w-full flex-col
+          items-center justify-center gap-3
+          px-6 pb-8 pt-4 text-center
+        "
+      >
+        <p
+          className="
+            text-[9px] uppercase
+            tracking-[0.25em] text-[#B5B0A2]
+          "
+        >
+          The Managing Co. © 2027
+        </p>
+      </footer>
+
     </div>
   );
 }
-

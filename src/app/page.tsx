@@ -13,7 +13,7 @@ import Commingsoon from '../components/landing/Commingsoon';
 
 export default function Home() {
   return (
-    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#020617] text-neutral-100 selection:bg-cyan-500 selection:text-black font-sans">
+    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#020617] text-neutral-100 selection:bg-yellow-300 selection:text-black font-sans">
       {/* <Navbar />
       <Hero />
       <About />
