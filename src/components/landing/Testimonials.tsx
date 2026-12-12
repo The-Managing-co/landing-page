@@ -1,155 +1,131 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { Star } from 'lucide-react';
+import SectionHeader from '../ui/SectionHeader';
 
 interface TestimonialItem {
   id: string;
   name: string;
+  role: string;
   avatar: string;
   content: string;
-  rating: number;
 }
 
-const leftTestimonial: TestimonialItem = {
-  id: 'brooklyn-simmons',
-  name: 'Brooklyn Simmons',
-  avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=140&h=140&q=80',
-  content:
-    'ProHub has completely transformed how I approach freelance projects. The platform is user-friendly, and the freelancers are professional, communicative, and highly skilled.',
-  rating: 5,
-};
-
-const centerTestimonials: TestimonialItem[] = [
+const TESTIMONIALS: TestimonialItem[] = [
   {
-    id: 'farrel-alexa',
-    name: 'Farrel Alexa',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=140&h=140&q=80',
+    id: 'darrell',
+    name: 'Darrell Steward',
+    role: 'VP Engineering, FinCore',
+    avatar:
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=140&h=140&q=80',
     content:
-      'ProHub made finding top-tier talent effortless! Highly recommend for quality freelancers.',
-    rating: 5,
+      'The Managing Co. shipped our Next.js platform and internal AI triage agent in under five weeks. Cleanest codebase our team has inherited.',
   },
   {
-    id: 'esther-howard',
+    id: 'arlene',
+    name: 'Arlene McCoy',
+    role: 'Head of Product, Kinetix',
+    avatar:
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=140&h=140&q=80',
+    content:
+      'Our mobile retention jumped 38% after their React Native redesign. Every sprint demo shipped on schedule without surprises.',
+  },
+  {
+    id: 'guy',
+    name: 'Guy Hawkins',
+    role: 'Founder, Veloce Cloud',
+    avatar:
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=140&h=140&q=80',
+    content:
+      'Their technical SEO overhaul and Core Web Vitals optimization turned organic search into our #1 acquisition channel within one quarter.',
+  },
+  {
+    id: 'esther',
     name: 'Esther Howard',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=140&h=140&q=80',
+    role: 'COO, Atlas Logistics',
+    avatar:
+      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=140&h=140&q=80',
     content:
-      'I completed my project ahead of schedule thanks to ProHub’s amazing professionals.',
-    rating: 5,
+      'Instead of bloated slide decks, The Managing Co. delivered working prototypes in week one and full production automation by week four.',
   },
   {
-    id: 'kristin-watson',
-    name: 'Kristin Watson',
-    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=140&h=140&q=80',
+    id: 'albert',
+    name: 'Albert Flores',
+    role: 'CTO, Northstar AI',
+    avatar:
+      'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=140&h=140&q=80',
     content:
-      'ProHub connected me with the perfect freelancer. I couldn’t be happier with the outcome!',
-    rating: 5,
-  },
-];
-
-const rightTestimonials: TestimonialItem[] = [
-  {
-    id: 'robert-fox',
-    name: 'Robert Fox',
-    avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=140&h=140&q=80',
-    content:
-      'As a small business owner, finding reliable and affordable freelance support used to be a challenge. ProHub has been a game-changer for me.',
-    rating: 5,
+      'Rare combination of crisp UI taste and deep systems engineering. Their RAG pipeline handles 50k+ weekly queries seamlessly.',
   },
   {
-    id: 'devon-lane',
+    id: 'devon',
     name: 'Devon Lane',
-    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=140&h=140&q=80',
+    role: 'Director of Growth, Verve',
+    avatar:
+      'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=140&h=140&q=80',
     content:
-      'ProHub truly bridges the gap between quality work and affordability. A freelancer’s dream!',
-    rating: 5,
+      'Transparent communication, grid-sharp execution, and measurable ROI across web, mobile, and SEO. Truly a high-trust partner.',
   },
 ];
-
-function TestimonialCard({ item }: { item: TestimonialItem }) {
-  return (
-    <div className="bg-[#fcfdfd] border border-slate-100 rounded-3xl p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-200">
-      {/* Avatar */}
-      <img
-        src={item.avatar}
-        alt={item.name}
-        className="w-11 h-11 rounded-full object-cover ring-2 ring-slate-100 shadow-sm mb-3.5"
-      />
-
-      {/* Name */}
-      <h3 className="text-base font-semibold tracking-tight text-slate-900 mb-2">
-        {item.name}
-      </h3>
-
-      {/* Review Text */}
-      <p className="text-xs sm:text-[13px] text-slate-500 font-normal leading-relaxed mb-4">
-        {item.content}
-      </p>
-
-      {/* Star Rating */}
-      <div className="flex items-center gap-0.5 text-amber-400">
-        {[...Array(item.rating)].map((_, i) => (
-          <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export default function Testimonials() {
   return (
-    <section className="relative z-20 w-full max-w-full overflow-hidden bg-white text-slate-900 pt-8 sm:pt-12 pb-24 sm:pb-32 px-4 sm:px-6 font-sans">
-      <div className="max-w-[1020px] mx-auto">
-        
-        {/* Top Header Section */}
-        <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16">
-          {/* Pill Badge */}
-          <div className="inline-flex items-center px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-medium text-slate-600 bg-white border border-slate-200/90 shadow-sm mb-4">
-            Testimonial
-          </div>
+    <section className="relative z-20 w-full overflow-hidden bg-white dark:bg-[#0A0A0A] text-[#0A0A0A] dark:text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 transition-colors duration-300">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader
+          index="05"
+          eyebrow="Client Proof"
+          align="center"
+          title={
+            <>
+              Trusted by founders <br className="hidden sm:block" />
+              &amp; <span className="text-[#414141] dark:text-[#E9CA32]">product leaders.</span>
+            </>
+          }
+          description="What teams across Web, AI, Mobile, and SEO engagements say about shipping with The Managing Co."
+        />
 
-          {/* Heading with Blue Speech Icon Badge */}
-          <h2 className="text-3xl sm:text-4xl md:text-[44px] font-semibold tracking-tight text-slate-900 leading-tight flex items-center justify-center flex-wrap">
-            <span>What People</span>
-            {/* Blue Icon Badge */}
-            <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#2563eb] text-white shadow-sm align-middle mx-1.5 -translate-y-0.5">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
-              </svg>
-            </span>
-            <span>Says</span>
-          </h2>
+        {/* Uniform 3x2 Hairline-Joined Testimonials Grid */}
+        <div
+          data-aos="fade-up"
+          className="overflow-hidden rounded-2xl border border-[#0A0A0A]/12 dark:border-[#414141]/60 grid grid-cols-1 md:grid-cols-3 bg-[#0A0A0A]/10 dark:bg-[#414141]/55 gap-px"
+        >
+          {TESTIMONIALS.map((item) => (
+            <div
+              key={item.id}
+              className="flex flex-col justify-between bg-white dark:bg-[#0D0D0D] p-6 sm:p-7 transition-colors hover:bg-[#FAF8F2] dark:hover:bg-[#141414]"
+            >
+              <div>
+                <div className="mb-4 flex items-center gap-0.5 text-[#0A0A0A] dark:text-[#E9CA32]">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                  ))}
+                </div>
+                <p className="text-xs sm:text-[13px] leading-relaxed text-[#414141] dark:text-[#F0EDE4]/80">
+                  &ldquo;{item.content}&rdquo;
+                </p>
+              </div>
 
-          {/* Subtitle */}
-          <p className="text-xs sm:text-[13px] text-slate-400 font-normal leading-relaxed mt-3 px-4">
-            Don&apos;t just take our word for it—see what our clients and freelancers have to say about their experience with ProHub
-          </p>
+              <div className="mt-6 flex items-center gap-3 pt-4 border-t border-[#0A0A0A]/8 dark:border-white/10">
+                <Image
+                  src={item.avatar}
+                  alt={item.name}
+                  width={36}
+                  height={36}
+                  className="h-9 w-9 rounded-full object-cover ring-1 ring-[#0A0A0A]/10 dark:ring-white/15"
+                />
+                <div>
+                  <h3 className="text-xs sm:text-sm font-semibold text-[#0A0A0A] dark:text-[#F0EDE4]">
+                    {item.name}
+                  </h3>
+                  <p className="text-[11px] text-[#414141] dark:text-[#F0EDE4]/55">{item.role}</p>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
-
-        {/* 3-Column Staggered Masonry Layout matching screenshot */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-center">
-          
-          {/* Column 1 (Left): 1 Card centered vertically */}
-          <div className="flex flex-col justify-center">
-            <TestimonialCard item={leftTestimonial} />
-          </div>
-
-          {/* Column 2 (Center): 3 Stacked Cards */}
-          <div className="space-y-4 sm:space-y-5">
-            {centerTestimonials.map((item) => (
-              <TestimonialCard key={item.id} item={item} />
-            ))}
-          </div>
-
-          {/* Column 3 (Right): 2 Stacked Cards */}
-          <div className="space-y-4 sm:space-y-5">
-            {rightTestimonials.map((item) => (
-              <TestimonialCard key={item.id} item={item} />
-            ))}
-          </div>
-
-        </div>
-
       </div>
     </section>
   );

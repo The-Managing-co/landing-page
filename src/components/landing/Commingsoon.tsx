@@ -8,14 +8,12 @@ const LAUNCH_DATE = new Date(
 ).getTime();
 
 export default function Commingsoon() {
-  const [mounted, setMounted] = useState(false);
-
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+  const [timeLeft, setTimeLeft] = useState<{
+    days: number;
+    hours: number;
+    minutes: number;
+    seconds: number;
+  } | null>(null);
 
   // ================= COUNTDOWN =================
 
@@ -34,19 +32,20 @@ export default function Commingsoon() {
       });
     };
 
-    updateCountdown();
-    setMounted(true);
-
+    const rafId = requestAnimationFrame(updateCountdown);
     const interval = setInterval(updateCountdown, 1000);
 
-    return () => clearInterval(interval);
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearInterval(interval);
+    };
   }, []);
 
   const countdown = [
-    { label: 'Days', value: timeLeft.days },
-    { label: 'Hours', value: timeLeft.hours },
-    { label: 'Minutes', value: timeLeft.minutes },
-    { label: 'Seconds', value: timeLeft.seconds },
+    { label: 'Days', value: timeLeft?.days ?? 0 },
+    { label: 'Hours', value: timeLeft?.hours ?? 0 },
+    { label: 'Minutes', value: timeLeft?.minutes ?? 0 },
+    { label: 'Seconds', value: timeLeft?.seconds ?? 0 },
   ];
 
   return (
@@ -295,7 +294,7 @@ export default function Commingsoon() {
                   }
                 `}
               >
-                {mounted
+                {timeLeft !== null
                   ? String(item.value).padStart(2, '0')
                   : '--'}
               </span>

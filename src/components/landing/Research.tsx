@@ -2,132 +2,126 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
+import SectionHeader from '../ui/SectionHeader';
+
+const STORIES = [
+  {
+    id: 'nextjs-performance',
+    tag: 'Web Engineering',
+    title: 'Shipping Sub-50ms App Router Platforms at Scale',
+    summary: 'How partial prefetching, edge caching, and strict TypeScript contracts keep conversion fast.',
+    href: '#contact',
+    variant: 'photo' as const,
+  },
+  {
+    id: 'production-agents',
+    tag: 'AI Systems',
+    title: 'Designing Deterministic RAG & Tool-Calling Agents',
+    summary: 'Patterns we use to keep enterprise AI assistants accurate, auditable, and production-safe.',
+    href: '#contact',
+    variant: 'highlight' as const,
+  },
+  {
+    id: 'technical-seo',
+    tag: 'SEO Architecture',
+    title: 'Programmatic SEO for Modern JavaScript Apps',
+    summary: 'Structuring schema markup, Core Web Vitals, and dynamic metadata for compounding organic growth.',
+    href: '#contact',
+    variant: 'matrix' as const,
+  },
+];
 
 export default function Research() {
   return (
-    <section className="relative z-20 w-full max-w-full overflow-hidden bg-black text-white py-16 sm:py-24 px-4 sm:px-6 font-sans">
-      <div className="max-w-[1020px] mx-auto">
-        
-        {/* Top 4-Color Clover / Petal Icon Badge */}
-        <div className="flex justify-center mb-5">
-          <svg width="42" height="42" viewBox="0 0 44 44" fill="none" className="drop-shadow-sm">
-            {/* Top Petal: Blue */}
-            <circle cx="22" cy="14" r="8" fill="#38bdf8" />
-            {/* Right Petal: Green */}
-            <circle cx="30" cy="22" r="8" fill="#84cc16" />
-            {/* Bottom Petal: Pink */}
-            <circle cx="22" cy="30" r="8" fill="#f472b6" />
-            {/* Left Petal: Yellow */}
-            <circle cx="14" cy="22" r="8" fill="#facc15" />
-            {/* Center Dark Core */}
-            <circle cx="22" cy="22" r="4.5" fill="#000000" />
-          </svg>
-        </div>
+    <section className="relative z-20 w-full overflow-hidden bg-[#FAF8F2] dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 border-t border-[#0A0A0A]/10 dark:border-[#414141]/55 transition-colors duration-300">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader
+          index="08"
+          eyebrow="Insights & Architecture"
+          align="center"
+          title={
+            <>
+              Research &amp; <span className="text-[#414141] dark:text-[#E9CA32]">engineering notes.</span>
+            </>
+          }
+          description="Field notes from our engineering and growth pods across Web, AI, Mobile, and SEO."
+        />
 
-        {/* Section Heading */}
-        <h2 className="text-3xl sm:text-4xl md:text-[42px] font-bold text-white tracking-tight text-center mb-12 sm:mb-16">
-          Research and stories
-        </h2>
+        <div data-aos="fade-up" className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {STORIES.map((story) => (
+            <Link
+              key={story.id}
+              href={story.href}
+              className="group flex flex-col focus:outline-none"
+            >
+              {/* Brand-Palette Visual Card */}
+              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-[#0A0A0A]/12 dark:border-[#414141]/60 shadow-sm transition-transform duration-300 group-hover:-translate-y-1">
+                {story.variant === 'photo' && (
+                  <>
+                    <Image
+                      src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
+                      alt={story.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/80 via-[#0A0A0A]/20 to-transparent" />
+                  </>
+                )}
 
-        {/* 3 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 items-start">
-          
-          {/* CARD 1: The rising role of brain training in midlife health */}
-          <Link href="#research-story-1" className="group flex flex-col focus:outline-none">
-            {/* Card Graphic */}
-            <div className="relative aspect-square w-full rounded-[28px] sm:rounded-[32px] overflow-hidden bg-[#d4ff32] shadow-xl group-hover:scale-[1.02] group-hover:shadow-2xl transition-all duration-300">
-              
-              {/* Photo Background (Man with beanie, beard & headphones) */}
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{
-                  backgroundImage: `url('https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80')`,
-                  backgroundPosition: 'center 35%',
-                }}
-              />
+                {story.variant === 'highlight' && (
+                  <div className="flex h-full w-full flex-col justify-end bg-[#E9CA32] p-6 text-[#0A0A0A]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0A0A0A]/70 mb-2">
+                      Architecture Brief
+                    </span>
+                    <span className="text-2xl sm:text-[26px] font-semibold tracking-tight leading-[1.08]">
+                      AI Agents Built for Real Workloads
+                    </span>
+                  </div>
+                )}
 
-              {/* Decorative Lime Circular Inward Lobes matching design */}
-              {/* Left Inward Lobe */}
-              <div className="absolute top-1/2 -left-12 -translate-y-1/2 w-28 h-28 rounded-full bg-[#d4ff32]" />
-              {/* Right Inward Lobe */}
-              <div className="absolute top-1/2 -right-12 -translate-y-1/2 w-28 h-28 rounded-full bg-[#d4ff32]" />
-              {/* Top-Left Corner Lobe */}
-              <div className="absolute -top-10 -left-10 w-24 h-24 rounded-full bg-[#d4ff32]" />
-              {/* Top-Right Corner Lobe */}
-              <div className="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-[#d4ff32]" />
-              {/* Bottom-Left Corner Lobe */}
-              <div className="absolute -bottom-10 -left-10 w-24 h-24 rounded-full bg-[#d4ff32]" />
-              {/* Bottom-Right Corner Lobe */}
-              <div className="absolute -bottom-10 -right-10 w-24 h-24 rounded-full bg-[#d4ff32]" />
-            </div>
+                {story.variant === 'matrix' && (
+                  <div className="flex h-full w-full items-center justify-center bg-[#0A0A0A] p-6">
+                    <svg viewBox="0 0 180 180" className="h-32 w-32" aria-hidden="true">
+                      {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, idx) => {
+                        const rad = (deg * Math.PI) / 180;
+                        const cx = 90 + Math.cos(rad) * 46;
+                        const cy = 90 + Math.sin(rad) * 46;
+                        return (
+                          <circle
+                            key={deg}
+                            cx={cx}
+                            cy={cy}
+                            r="12"
+                            fill={idx % 2 === 0 ? '#E9CA32' : '#F0EDE4'}
+                          />
+                        );
+                      })}
+                      <circle cx="90" cy="90" r="10" fill="#292929" />
+                    </svg>
+                  </div>
+                )}
 
-            {/* Caption Title */}
-            <h3 className="mt-4 text-base sm:text-[17px] font-bold text-white tracking-tight leading-snug group-hover:text-slate-200 transition-colors">
-              The rising role of brain training in midlife health
-            </h3>
-          </Link>
-
-          {/* CARD 2: Mental health for everyone */}
-          <Link href="#research-story-2" className="group flex flex-col focus:outline-none">
-            {/* Card Graphic */}
-            <div className="relative aspect-square w-full rounded-[28px] sm:rounded-[32px] overflow-hidden bg-[#3eb125] p-7 sm:p-8 flex flex-col justify-end shadow-xl group-hover:scale-[1.02] group-hover:shadow-2xl transition-all duration-300">
-              
-              {/* Top-Left White Segment */}
-              <div className="absolute -top-14 -left-14 w-40 h-40 rounded-full bg-white pointer-events-none" />
-              {/* Top-Right Large White Lobe */}
-              <div className="absolute -top-12 -right-16 w-52 h-52 rounded-full bg-white pointer-events-none" />
-              {/* Bottom-Right White Lobe */}
-              <div className="absolute -bottom-12 -right-12 w-44 h-44 rounded-full bg-white pointer-events-none" />
-
-              {/* Bold Typography inside */}
-              <div className="relative z-10">
-                <span className="block text-3xl sm:text-[34px] lg:text-[38px] font-extrabold text-white leading-[1.05] tracking-tight">
-                  Mental<br />
-                  health for<br />
-                  everyone
+                <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-[#0A0A0A]/75 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#F0EDE4] backdrop-blur-md">
+                  {story.tag}
                 </span>
               </div>
-            </div>
 
-            {/* Caption Title */}
-            <h3 className="mt-4 text-base sm:text-[17px] font-bold text-white tracking-tight leading-snug group-hover:text-slate-200 transition-colors">
-              Personalized mental health: The future of care
-            </h3>
-          </Link>
-
-          {/* CARD 3: 8-Circle Rosette Ring on Pink */}
-          <Link href="#research-story-3" className="group flex flex-col focus:outline-none">
-            {/* Card Graphic */}
-            <div className="relative aspect-square w-full rounded-[28px] sm:rounded-[32px] overflow-hidden bg-[#ffa3bd] flex items-center justify-center p-8 shadow-xl group-hover:scale-[1.02] group-hover:shadow-2xl transition-all duration-300">
-              
-              {/* 8-Circle Radial Ring (SVG) */}
-              <svg viewBox="0 0 240 240" className="w-[68%] h-[68%]" fill="white">
-                {/* 8 White Circles arranged radially around center (120, 120) with R=56, r=18 */}
-                {/* 0 deg (Right) */}
-                <circle cx="176" cy="120" r="18" />
-                {/* 45 deg (Bottom-Right) */}
-                <circle cx="159.6" cy="159.6" r="18" />
-                {/* 90 deg (Bottom) */}
-                <circle cx="120" cy="176" r="18" />
-                {/* 135 deg (Bottom-Left) */}
-                <circle cx="80.4" cy="159.6" r="18" />
-                {/* 180 deg (Left) */}
-                <circle cx="64" cy="120" r="18" />
-                {/* 225 deg (Top-Left) */}
-                <circle cx="80.4" cy="80.4" r="18" />
-                {/* 270 deg (Top) */}
-                <circle cx="120" cy="64" r="18" />
-                {/* 315 deg (Top-Right) */}
-                <circle cx="159.6" cy="80.4" r="18" />
-              </svg>
-            </div>
-
-            {/* Caption Title */}
-            <h3 className="mt-4 text-base sm:text-[17px] font-bold text-white tracking-tight leading-snug group-hover:text-slate-200 transition-colors">
-              Why mental fitness is the new standard
-            </h3>
-          </Link>
-
+              <div className="mt-4 flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="text-base font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F0EDE4] group-hover:text-[#414141] dark:group-hover:text-[#E9CA32] transition-colors">
+                    {story.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#414141] dark:text-[#F0EDE4]/65">
+                    {story.summary}
+                  </p>
+                </div>
+                <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[#414141] dark:text-[#E9CA32] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

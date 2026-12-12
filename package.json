@@ -10,12 +10,13 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "aos": "^2.3.4",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "gsap": "^3.15.0",
     "lucide": "^1.67.0",
     "lucide-react": "^1.70.0",
-    "next": "16.4.4",
+    "next": "^16.5.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "shadcn": "^4.23.0",
@@ -23,11 +24,12 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
+    "@types/aos": "^3.0.8",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.4",
+    "eslint-config-next": "^16.5.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

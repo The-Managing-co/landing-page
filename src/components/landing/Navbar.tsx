@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import gsap from 'gsap';
 import { Menu, X } from 'lucide-react';
+import ThemeToggle from '../ui/ThemeToggle';
 
 const navLinks = [
   { label: 'Home', href: '#' },
@@ -15,173 +17,132 @@ const navLinks = [
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isLightBg, setIsLightBg] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState('Home');
-  const [mounted, setMounted] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const rafId = requestAnimationFrame(() => {
-      setMounted(true);
-    });
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
 
-    const checkBackgroundAndScroll = () => {
-      const scrollY = window.scrollY;
-      setIsScrolled(scrollY > 20);
-
-      // Detect background color of the section currently under the navbar
-      const sections = document.querySelectorAll('section');
-      let lightDetected = false;
-
-      for (let i = 0; i < sections.length; i++) {
-        const section = sections[i];
-        const rect = section.getBoundingClientRect();
-        // Check if section intersects with navbar height range (top 0px - 90px)
-        if (rect.top <= 90 && rect.bottom >= 60) {
-          const classes = section.className || '';
-          const computedBg = window.getComputedStyle(section).backgroundColor;
-
-          if (
-            classes.includes('bg-white') ||
-            classes.includes('bg-[#f8fafc]') ||
-            classes.includes('bg-[#f1f3f6]') ||
-            classes.includes('bg-[#e9edf3]') ||
-            computedBg === 'rgb(255, 255, 255)' ||
-            computedBg.startsWith('rgba(255, 255, 255') ||
-            computedBg === 'rgb(248, 250, 252)'
-          ) {
-            lightDetected = true;
-            break;
-          }
-        }
-      }
-
-      setIsLightBg(lightDetected);
-    };
-
-    window.addEventListener('scroll', checkBackgroundAndScroll, { passive: true });
-    window.addEventListener('resize', checkBackgroundAndScroll, { passive: true });
-    checkBackgroundAndScroll();
+    const ctx = gsap.context(() => {
+      gsap.from('.nav-item', {
+        y: -10,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+      });
+    }, headerRef);
 
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', checkBackgroundAndScroll);
-      window.removeEventListener('resize', checkBackgroundAndScroll);
+      window.removeEventListener('scroll', handleScroll);
+      ctx.revert();
     };
   }, []);
 
   return (
     <header
-      data-aos="fade-down"
-      data-aos-duration="800"
-      className={`fixed top-0 left-0 right-0 z-50 flex justify-center pt-3 sm:pt-5 px-3 sm:px-6 pointer-events-none transition-all duration-700 ease-out ${
-        mounted ? 'translate-y-0 opacity-100' : '-translate-y-8 opacity-0'
+      ref={headerRef}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-white/70 backdrop-blur-xl backdrop-saturate-150 border-b border-[#0A0A0A]/[0.08] shadow-[0_8px_30px_rgba(10,10,10,0.04)] dark:bg-[#0A0A0A]/65 dark:border-white/[0.10] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
+          : 'bg-transparent border-b border-transparent'
       }`}
     >
+      {/* Subtle top glass highlight visible while scrolling */}
       <div
-        className={`pointer-events-auto w-full max-w-5xl lg:max-w-6xl mx-auto rounded-full transition-all duration-500 px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between border ${
-          isLightBg
-            ? 'bg-white/85 hover:bg-white/95 backdrop-blur-2xl border-slate-200/90 shadow-xl shadow-slate-950/10'
-            : isScrolled
-            ? 'bg-white/[0.08] hover:bg-white/[0.12] backdrop-blur-xl border-white/20 shadow-xl shadow-black/20'
-            : 'bg-white/[0.05] hover:bg-white/[0.1] backdrop-blur-md border-white/15 shadow-lg shadow-black/15'
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-white/50 dark:bg-white/15 transition-opacity duration-300 ${
+          isScrolled ? 'opacity-100' : 'opacity-0'
         }`}
-      >
-        {/* ================= LEFT: NAV MENU (DESKTOP) ================= */}
+      />
+
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        {/* Left: Brand Logo */}
         <div className="flex-1 flex items-center justify-start">
-          <nav className="hidden md:inline-flex items-center gap-1 p-0.5">
-            {navLinks.map((link) => {
-              const isActive = activeLink === link.label;
-              return (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setActiveLink(link.label)}
-                  className={`px-3.5 py-1.5 text-xs sm:text-[13px] font-medium rounded-full transition-all duration-200 ${
-                    isLightBg
-                      ? isActive
-                        ? 'bg-slate-900/10 text-slate-950 shadow-sm border border-slate-300 font-semibold'
-                        : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100/90'
-                      : isActive
-                      ? 'bg-white/20 text-white shadow-sm border border-white/20 backdrop-blur-sm'
-                      : 'text-slate-300 hover:text-white hover:bg-white/10'
+          <Link href="/" className="nav-item flex items-center shrink-0 group">
+            <Image
+              src="/logo-black.svg"
+              alt="The Managing Co"
+              width={220}
+              height={44}
+              className="block dark:hidden h-7 sm:h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+              priority
+            />
+            <Image
+              src="/logo.svg"
+              alt="The Managing Co"
+              width={220}
+              height={44}
+              className="hidden dark:block h-7 sm:h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+              priority
+            />
+          </Link>
+        </div>
+
+        {/* Center: Clean Flat Nav Links */}
+        <nav className="hidden md:flex items-center justify-center gap-7 shrink-0">
+          {navLinks.map((link) => {
+            const isActive = activeLink === link.label;
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setActiveLink(link.label)}
+                className={`nav-item relative text-[13px] transition-colors duration-200 ${
+                  isActive
+                    ? 'font-medium text-[#0A0A0A] dark:text-[#F0EDE4]'
+                    : 'font-normal text-[#414141] hover:text-[#0A0A0A] dark:text-[#F0EDE4]/65 dark:hover:text-[#F0EDE4]'
+                }`}
+              >
+                {link.label}
+                <span
+                  className={`absolute -bottom-1 left-0 right-0 h-[1.5px] rounded-full bg-[#0A0A0A] dark:bg-[#E9CA32] transition-transform duration-200 origin-center ${
+                    isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
+                />
+              </Link>
+            );
+          })}
+        </nav>
 
-          {/* Mobile: Logo on the left for compact phone screens */}
-          <Link href="/" className="md:hidden flex items-center gap-2 group">
-            <Image
-              src="/logo.svg"
-              alt="The Managing Co"
-              width={200}
-              height={45}
-              className={`h-8 sm:h-9 w-auto object-contain transition-all duration-300 ${
-                isLightBg ? 'invert brightness-0' : 'invert-0'
-              }`}
-              priority
-            />
+        {/* Right: Animated Theme Toggle + Secondary Pill + Primary Pill */}
+        <div className="nav-item flex-1 flex items-center justify-end gap-2 sm:gap-2.5">
+          <ThemeToggle />
+
+          <Link
+            href="#work"
+            className="hidden sm:inline-flex items-center rounded-full border border-[#0A0A0A]/15 bg-white/75 px-4 py-1.5 text-xs font-medium text-[#0A0A0A] transition-all duration-200 hover:bg-[#F0EDE4] hover:border-[#0A0A0A]/25 dark:border-[#414141] dark:bg-[#292929]/70 dark:text-[#F0EDE4] dark:hover:bg-[#414141]/70"
+          >
+            Our Work
           </Link>
-        </div>
 
-        {/* ================= CENTER: LOGO (DESKTOP) ================= */}
-        <div className="hidden md:flex items-center justify-center shrink-0 px-4">
-          <Link href="/" className="flex items-center gap-2 group">
-            <Image
-              src="/logo.svg"
-              alt="The Managing Co"
-              width={250}
-              height={70}
-              className={`h-10 sm:h-11 md:h-12 w-auto max-w-[280px] sm:max-w-[200px] md:max-w-[250px] object-contain transition-all duration-300 group-hover:scale-105 ${
-                isLightBg ? 'invert brightness-0' : 'invert-0'
-              }`}
-              priority
-            />
-          </Link>
-        </div>
-
-        {/* ================= RIGHT: BOOK A DEMO BUTTON ================= */}
-        <div className="flex-1 flex items-center justify-end gap-2.5 sm:gap-3">
           <Link
             href="#contact"
-            className={`px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-[13px] font-semibold tracking-wide transition-all duration-200 active:scale-95 shadow-sm ${
-              isLightBg
-                ? 'bg-slate-900 hover:bg-black text-white border border-slate-900 shadow-md shadow-slate-900/10'
-                : 'text-white border border-white/25 bg-white/10 hover:bg-white/20 backdrop-blur-md hover:border-white/40'
-            }`}
+            className="inline-flex items-center rounded-full bg-[#0A0A0A] px-4 py-1.5 sm:px-5 sm:py-2 text-xs font-medium text-[#F0EDE4] shadow-sm transition-all duration-200 hover:bg-[#292929] active:scale-95 dark:bg-[#E9CA32] dark:text-[#0A0A0A] dark:hover:bg-[#f0d54a]"
           >
             Book a demo
           </Link>
 
-          {/* Mobile Menu Toggle Button */}
+          {/* Mobile Drawer Trigger */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`md:hidden p-1.5 rounded-full transition-colors cursor-pointer ${
-              isLightBg
-                ? 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
-                : 'text-gray-300 hover:text-white hover:bg-white/10'
-            }`}
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
+            className="md:hidden flex h-9 w-9 items-center justify-center rounded-full text-[#292929] hover:bg-[#0A0A0A]/5 dark:text-[#F0EDE4] dark:hover:bg-white/10 transition-colors cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* ================= MOBILE DRAWER MENU ================= */}
+      {/* Mobile Dropdown Drawer */}
       {mobileMenuOpen && (
-        <div
-          className={`pointer-events-auto absolute top-full left-4 right-4 mt-2 p-4 rounded-2xl shadow-2xl transition-all md:hidden max-w-md mx-auto border animate-in fade-in slide-in-from-top-2 duration-200 ${
-            isLightBg
-              ? 'bg-white/95 backdrop-blur-2xl border-slate-200 text-slate-900'
-              : 'bg-[#020617]/95 backdrop-blur-2xl border-white/20 text-white'
-          }`}
-        >
-          <div className="flex flex-col space-y-2">
+        <div className="md:hidden border-t border-[#0A0A0A]/10 bg-[#F0EDE4]/95 backdrop-blur-2xl px-4 py-4 shadow-lg dark:border-[#414141]/60 dark:bg-[#141414]/95">
+          <div className="flex flex-col space-y-1.5">
             {navLinks.map((link) => {
               const isActive = activeLink === link.label;
               return (
@@ -192,14 +153,10 @@ export default function Navbar() {
                     setActiveLink(link.label);
                     setMobileMenuOpen(false);
                   }}
-                  className={`px-3.5 py-2 text-sm font-medium rounded-xl transition-colors ${
-                    isLightBg
-                      ? isActive
-                        ? 'bg-slate-100 text-slate-950 font-semibold'
-                        : 'text-slate-600 hover:text-slate-950 hover:bg-slate-50'
-                      : isActive
-                      ? 'bg-white/20 text-white font-semibold'
-                      : 'text-gray-200 hover:text-white hover:bg-white/10'
+                  className={`rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
+                    isActive
+                      ? 'bg-[#0A0A0A]/10 font-medium text-[#0A0A0A] dark:bg-[#292929] dark:text-[#E9CA32]'
+                      : 'text-[#414141] hover:bg-[#0A0A0A]/5 hover:text-[#0A0A0A] dark:text-[#F0EDE4]/75 dark:hover:bg-white/5 dark:hover:text-[#F0EDE4]'
                   }`}
                 >
                   {link.label}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import AosInit from '../components/wrapper/AosInit';
 import './globals.css';
 
 const geistSans = Geist({
@@ -26,8 +27,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} dark`}>
-      <body className={`${geistSans.className} font-sans antialiased bg-[#020617] text-neutral-100 selection:bg-cyan-500 selection:text-black`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className={`${geistSans.className} font-sans antialiased bg-white text-zinc-950 dark:bg-[#09090b] dark:text-neutral-100 selection:bg-cyan-500 selection:text-black transition-colors duration-300`}>
+        <AosInit />
         {children}
       </body>
     </html>
