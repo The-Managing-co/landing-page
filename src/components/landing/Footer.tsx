@@ -1,93 +1,29 @@
-'use client';
-
-import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-
-const FOOTER_COLUMNS = [
-  {
-    heading: 'Capabilities',
-    links: [
-      { label: 'Web Development', href: '#services' },
-      { label: 'AI Development', href: '#services' },
-      { label: 'Mobile Apps', href: '#services' },
-      { label: 'Technical SEO', href: '#services' },
-    ],
-  },
-  {
-    heading: 'Agency',
-    links: [
-      { label: 'About Us', href: '#about' },
-      { label: 'Selected Work', href: '#work' },
-      { label: 'Pricing Plans', href: '#pricing' },
-      { label: 'Book a Demo', href: '#contact' },
-    ],
-  },
-  {
-    heading: 'Resources',
-    links: [
-      { label: 'Coming Soon', href: '/coming-soon' },
-      { label: 'Engineering Notes', href: '#contact' },
-      { label: 'System Architecture', href: '#about' },
-    ],
-  },
-];
-
+import Logo from "./Logo";
+import { ArrowUpRight } from "lucide-react";
 export default function Footer() {
   return (
-    <footer className="relative z-20 w-full overflow-hidden bg-[#0A0A0A] text-[#F0EDE4] pt-16 pb-10 px-4 sm:px-6 border-t border-[#414141]/55">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 pb-14">
-          {/* Column 1: Brand Logo & Positioning */}
-          <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center">
-              <Image
-                src="/logo.svg"
-                alt="The Managing Co."
-                width={180}
-                height={36}
-                className="h-6 w-auto object-contain"
-              />
-            </Link>
-
-            <p className="text-xs leading-relaxed text-[#F0EDE4]/60 max-w-[230px]">
-              Independent digital agency crafting Web Platforms, AI Agents, Mobile Apps, and Technical SEO systems.
-            </p>
-          </div>
-
-          {/* Columns 2–4: Clean Navigation */}
-          {FOOTER_COLUMNS.map((col) => (
-            <div key={col.heading}>
-              <h4 className="mb-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#E9CA32]">
-                {col.heading}
-              </h4>
-              <ul className="space-y-2.5 text-xs text-[#F0EDE4]/65">
-                {col.links.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      className="hover:text-[#F0EDE4] transition-colors"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom Copyright & Legal Bar */}
-        <div className="border-t border-[#414141]/55 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#F0EDE4]/50">
-          <p>&copy; 2026 The Managing Co. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <Link href="#contact" className="hover:text-[#F0EDE4] transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="#contact" className="hover:text-[#F0EDE4] transition-colors">
-              Terms of Service
-            </Link>
-          </div>
+    <footer className="wrap pb-8 pt-12">
+      <div className="flex flex-wrap items-center justify-between gap-6">
+        <Logo />
+        <p className="order-last w-full text-[max(26px,2.8vw)] tracking-[-.07em] md:order-none md:w-auto">
+          Potential, operationalised.
+        </p>
+        <a className="disc" href="#top" aria-label="Back to top">
+          <ArrowUpRight />
+        </a>
+      </div>
+      <div className="meta mt-[7vw] flex flex-wrap justify-between gap-4">
+        <span>© 2026 The Managing Co.</span>
+        <div className="flex gap-4">
+          {process.env.NEXT_PUBLIC_LINKEDIN && (
+            <a href={process.env.NEXT_PUBLIC_LINKEDIN}>LinkedIn</a>
+          )}
+          {process.env.NEXT_PUBLIC_INSTAGRAM && (
+            <a href={process.env.NEXT_PUBLIC_INSTAGRAM}>Instagram</a>
+          )}
+          <a href="mailto:hello@themanaging.co?subject=Privacy">
+            Privacy enquiries
+          </a>
         </div>
       </div>
     </footer>
