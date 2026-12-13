@@ -8,11 +8,11 @@ export default function Page() {
   return (
     <>
       <Navbar />
-      <div id="top" className="agency bg-ink text-paper">
+      {/* <div id="top" className="agency bg-ink text-paper">
         <Home />
         <Footer />
         <Toaster />
-      </div>
+      </div> */}
       <Commingsoon />
     </>
   );
