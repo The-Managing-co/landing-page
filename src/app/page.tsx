@@ -7,7 +7,7 @@ import { Toaster } from "../components/ui/toaster";
 export default function Page() {
   return (
     <>
-      <Navbar />
+      {/* <Navbar /> */}
       {/* <div id="top" className="agency bg-ink text-paper">
         <Home />
         <Footer />
