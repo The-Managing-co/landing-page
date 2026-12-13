@@ -22,9 +22,9 @@ Present **The Managing Co.** with a modern, responsive, high-contrast marketing 
 
 ## 3. Page Sections (Landing Page `/`)
 
-1. **Navbar (`Navbar.tsx`):** Brand logo (auto-switches light/dark), navigation links, Light/Dark mode toggle, `Our Work` link, and `Book a demo` CTA.
-2. **Hero (`Hero.tsx`):** Announcement marquee, headline, primary CTA (`Get started`), rating strip, 3-card showcase (editorial portrait, agent workflow preview, client quote), and animated 3D pixelated `MatrixGlobe` horizon.
-3. **About (`About.tsx`):** Partner logos, agency overview headline, metric cards, and `/01`–`/03` capability highlights.
+1. **Navbar (`Navbar.tsx`):** Brand logo (`/logo.svg`), navigation links, `Our Work` link, and `Book a demo` CTA.
+2. **Hero (`Hero.tsx`):** Announcement marquee, headline, primary CTA (`Get started`), rating strip, full-width playable `VideoShowcaseCard` film player, and animated 3D pixelated `MatrixGlobe` horizon.
+3. **About (`About.tsx`):** Partner logos, agency overview headline, 3-card metric grid, and `/01`–`/03` capability highlights.
 4. **Products (`Products.tsx`):** Interactive tabbed capability walkthrough.
 5. **Services (`Services.tsx`):** 2×2 service cards grid.
 6. **Work (`Work.tsx`):** Filterable/searchable project showcase cards.
@@ -37,7 +37,7 @@ Present **The Managing Co.** with a modern, responsive, high-contrast marketing 
 
 ## 4. Core Requirements
 
-- **Theme Parity:** Full Light Mode and Dark Mode across all sections using the brand palette.
+- **Visual Theme:** Dark Mode only across all sections using the brand palette (`#0A0A0A`, `#292929`, `#414141`, `#E9CA32`, `#F0EDE4`).
 - **Grid Alignment:** Consistent container width (`max-w-6xl`), clean column alignment, and balanced spacing across all breakpoints (`320px` to `1440px+`).
 - **Smooth Motion:** Subtle entrance and scroll animations (GSAP + AOS) with `prefers-reduced-motion` support.
 - **Brand Consistency:** Replace legacy placeholder copy (`ProHub`, `Logoipsum`) in lower sections with **The Managing Co.** branding.

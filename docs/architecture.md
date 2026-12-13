@@ -15,7 +15,7 @@
 ```text
 landing-page/
 ├── docs/                        # Project documentation (PRD, design, architecture, rules, tasks, memory)
-├── public/                      # Static assets (logo.svg, logo-black.svg, icon.svg, hero-portrait.jpg)
+├── public/                      # Static assets (logo.svg, icon.svg, hero-portrait.jpg)
 └── src/
     ├── app/
     │   ├── layout.tsx           # Root HTML, Geist fonts, metadata, AosInit wrapper
@@ -25,7 +25,7 @@ landing-page/
     │       └── page.tsx         # Pre-launch countdown route
     └── components/
         ├── landing/             # Page-level sections (Navbar, Hero, About, ..., Footer, Commingsoon)
-        ├── ui/                  # Reusable UI primitives (ActionButton, AgentPreviewCard, HorizonArc, MatrixGlobe, etc.)
+        ├── ui/                  # Reusable UI primitives (ActionButton, VideoShowcaseCard, HorizonArc, MatrixGlobe, etc.)
         └── wrapper/
             └── AosInit.tsx      # Client-only AOS initialization
 ```
@@ -43,6 +43,6 @@ landing-page/
 
 ## 4. Key Architectural Patterns
 
-- **Server vs Client Boundary:** `layout.tsx`, `page.tsx`, and `coming-soon/page.tsx` stay Server Components. Interactive sections/widgets (`Navbar`, `Hero`, `ThemeToggle`, `MatrixGlobe`, `AosInit`) opt into `'use client'`.
+- **Server vs Client Boundary:** `layout.tsx`, `page.tsx`, and `coming-soon/page.tsx` stay Server Components. Interactive sections/widgets (`Navbar`, `Hero`, `MatrixGlobe`, `AosInit`) opt into `'use client'`.
 - **Reusable UI Layer (`src/components/ui/`):** Keep visual widgets, buttons, backdrops, and cards small and isolated from section layout orchestration.
-- **Theme State:** `ThemeToggle` reads/writes `localStorage.theme` and toggles `.dark` on `document.documentElement`. Canvas components (`MatrixGlobe.tsx`) observe `.dark` class mutations via `MutationObserver`.
+- **Dark-Only Theme:** `layout.tsx` sets `className="... dark"` on `<html>` with `#0A0A0A` surfaces and `#F0EDE4` / `#E9CA32` contrast across all components and canvas renderers (`MatrixGlobe.tsx`).

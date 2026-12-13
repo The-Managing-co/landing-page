@@ -9,11 +9,12 @@ import Footer from '../components/landing/Footer';
 import Products from '../components/landing/Products';
 import Research from '../components/landing/Research';
 import ContactUs from '../components/landing/ContactUs';
+import Commingsoon from '../components/landing/Commingsoon';
 
 export default function Home() {
   return (
-    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-[#0A0A0A] dark:bg-[#0A0A0A] dark:text-[#F0EDE4] selection:bg-[#E9CA32] selection:text-[#0A0A0A] font-sans transition-colors duration-300">
-      <Navbar />
+    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#0A0A0A] text-[#F0EDE4] selection:bg-[#E9CA32] selection:text-[#0A0A0A] font-sans">
+      {/* <Navbar />
       <Hero />
       <About />
       <Products />
@@ -23,7 +24,8 @@ export default function Home() {
       <Planes />
       <ContactUs />
       <Research />
-      <Footer />
+      <Footer /> */}
+      <Commingsoon/>
     </main>
   );
 }

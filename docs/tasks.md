@@ -20,17 +20,16 @@
 
 ## Phase 2 — Navigation, Hero & Coming Soon
 
-- [x] Build Light/Dark responsive `Navbar` with frosted glassmorphism & `ThemeToggle`
-- [x] Create dual SVG logos (`logo-black.svg` for light, `logo.svg` for dark)
+- [x] Build responsive Dark Mode `Navbar` with frosted glassmorphism (`logo.svg`)
 - [x] Build `Hero` section with `AnnouncementMarquee`, 3-card showcase, and brand palette
 - [x] Add curved `HorizonArc` with rotating 3D pixelated `MatrixGlobe`
 - [x] Build `/coming-soon` page (`Commingsoon.tsx`) with countdown to `01 January 2027`
 
 ---
 
-## Phase 3 — Grid Alignment & Theme Parity
+## Phase 3 — Grid Alignment & Dark Mode Cleanup
 
-- [x] Add Light & Dark Mode support across all lower landing sections (`About`, `Products`, `Services`, `Work`, `Testimonials`, `Planes`, `ContactUs`, `Research`, `Footer`)
+- [x] Enforce Dark Mode only across all components and remove navbar theme toggle & light-mode variants (`About`, `Products`, `Services`, `Work`, `Testimonials`, `Planes`, `ContactUs`, `Research`, `Footer`)
 - [x] Align all lower section containers to unified `max-w-6xl`
 - [x] Apply brand palette (`#0A0A0A`, `#292929`, `#414141`, `#E9CA32`, `#F0EDE4`) consistently across all sections
 - [x] Replace legacy `ProHub`, `Hobbes`, and `Logoipsum` placeholders with **The Managing Co.** copy

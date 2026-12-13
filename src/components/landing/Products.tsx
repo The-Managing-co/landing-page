@@ -49,7 +49,7 @@ const PROCESS_STEPS: ProcessStep[] = [
     summary:
       'Shipped server-rendered App Router interfaces alongside streaming AI workflows with strict guardrails and telemetry.',
     details:
-      'Built for low latency, type-safe API routes, and seamless Light/Dark design parity.',
+      'Built for low latency, type-safe API routes, and cohesive dark-first UI precision.',
     timeline: 'Weeks 2–4',
     pod: 'Full-Stack + AI Engineers',
     stack: 'Next.js 16 · LLM SDK · Vectors',
@@ -110,7 +110,7 @@ export default function Products() {
   };
 
   return (
-    <section className="relative z-20 w-full overflow-hidden bg-[#FAF8F2] dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 border-y border-[#0A0A0A]/10 dark:border-[#414141]/55 transition-colors duration-300">
+    <section className="relative z-20 w-full overflow-hidden bg-[#0D0D0D] text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 border-y border-[#414141]/55">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           index="02"
@@ -118,7 +118,7 @@ export default function Products() {
           title={
             <>
               How we ship products <br />
-              <span className="text-[#414141] dark:text-[#E9CA32]">from blueprint to scale.</span>
+              <span className="text-[#E9CA32]">from blueprint to scale.</span>
             </>
           }
           description="A transparent, four-stage engineering system built to take ambitious teams from idea to production without friction."
@@ -127,7 +127,7 @@ export default function Products() {
         <div data-aos="fade-up" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left: Interactive 4-Step Selector */}
           <div className="lg:col-span-5 flex flex-col justify-between">
-            <div className="divide-y divide-[#0A0A0A]/10 dark:divide-[#414141]/55 border-y border-[#0A0A0A]/10 dark:border-[#414141]/55">
+            <div className="divide-y divide-[#414141]/55 border-y border-[#414141]/55">
               {PROCESS_STEPS.map((step) => {
                 const isActive = step.id === active.id;
                 return (
@@ -142,8 +142,8 @@ export default function Products() {
                         <span
                           className={`font-mono text-xs transition-colors ${
                             isActive
-                              ? 'text-[#0A0A0A] dark:text-[#E9CA32] font-semibold'
-                              : 'text-[#414141]/60 dark:text-[#F0EDE4]/40'
+                              ? 'text-[#E9CA32] font-semibold'
+                              : 'text-[#F0EDE4]/40'
                           }`}
                         >
                           {step.step}
@@ -151,8 +151,8 @@ export default function Products() {
                         <span
                           className={`text-sm sm:text-base transition-colors ${
                             isActive
-                              ? 'font-medium text-[#0A0A0A] dark:text-[#F0EDE4]'
-                              : 'font-normal text-[#414141] group-hover:text-[#0A0A0A] dark:text-[#F0EDE4]/55 dark:group-hover:text-[#F0EDE4]'
+                              ? 'font-medium text-[#F0EDE4]'
+                              : 'font-normal text-[#F0EDE4]/55 group-hover:text-[#F0EDE4]'
                           }`}
                         >
                           {step.title}
@@ -168,7 +168,7 @@ export default function Products() {
                     </div>
 
                     {isActive && (
-                      <p className="mt-2.5 pl-7 text-xs sm:text-[13px] leading-relaxed text-[#414141] dark:text-[#F0EDE4]/70">
+                      <p className="mt-2.5 pl-7 text-xs sm:text-[13px] leading-relaxed text-[#F0EDE4]/70">
                         {step.description}
                       </p>
                     )}
@@ -179,13 +179,13 @@ export default function Products() {
 
             {/* Step Progress Track */}
             <div className="mt-6 flex items-center gap-3">
-              <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#0A0A0A]/10 dark:bg-[#292929]">
+              <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#292929]">
                 <div
-                  className="h-full rounded-full bg-[#0A0A0A] dark:bg-[#E9CA32] transition-all duration-300"
+                  className="h-full rounded-full bg-[#E9CA32] transition-all duration-300"
                   style={{ width: `${((activeIndex + 1) / PROCESS_STEPS.length) * 100}%` }}
                 />
               </div>
-              <span className="font-mono text-[11px] text-[#414141] dark:text-[#F0EDE4]/60">
+              <span className="font-mono text-[11px] text-[#F0EDE4]/60">
                 {active.step} / 0{PROCESS_STEPS.length}
               </span>
             </div>
@@ -193,26 +193,26 @@ export default function Products() {
 
           {/* Right: Elevated Deliverable Preview Card */}
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-[#0A0A0A]/12 dark:border-[#414141]/70 bg-white dark:bg-[#141414] shadow-xl shadow-black/5 dark:shadow-black/40">
+            <div className="overflow-hidden rounded-2xl border border-[#414141]/70 bg-[#141414] shadow-xl shadow-black/40">
               {/* Top Window Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0A0A0A]/10 dark:border-[#414141]/55 bg-[#F0EDE4]/60 dark:bg-[#1A1A1A] px-5 py-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#414141]/55 bg-[#1A1A1A] px-5 py-3.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0A0A0A] text-[#E9CA32] dark:bg-[#292929]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#292929] text-[#E9CA32]">
                     {getIcon(active.id)}
                   </span>
-                  <span className="text-xs font-semibold text-[#0A0A0A] dark:text-[#F0EDE4]">
+                  <span className="text-xs font-semibold text-[#F0EDE4]">
                     {active.deliverableTitle}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1 rounded-full border border-[#0A0A0A]/10 dark:border-white/10 bg-white dark:bg-[#0A0A0A] p-0.5 text-[11px]">
+                <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0A0A0A] p-0.5 text-[11px]">
                   <button
                     type="button"
                     onClick={() => setRightTab('specs')}
                     className={`rounded-full px-3 py-1 font-medium transition-colors cursor-pointer ${
                       rightTab === 'specs'
-                        ? 'bg-[#0A0A0A] text-[#F0EDE4] dark:bg-[#E9CA32] dark:text-[#0A0A0A]'
-                        : 'text-[#414141] dark:text-[#F0EDE4]/65'
+                        ? 'bg-[#E9CA32] text-[#0A0A0A]'
+                        : 'text-[#F0EDE4]/65'
                     }`}
                   >
                     Specs
@@ -222,8 +222,8 @@ export default function Products() {
                     onClick={() => setRightTab('metrics')}
                     className={`rounded-full px-3 py-1 font-medium transition-colors cursor-pointer ${
                       rightTab === 'metrics'
-                        ? 'bg-[#0A0A0A] text-[#F0EDE4] dark:bg-[#E9CA32] dark:text-[#0A0A0A]'
-                        : 'text-[#414141] dark:text-[#F0EDE4]/65'
+                        ? 'bg-[#E9CA32] text-[#0A0A0A]'
+                        : 'text-[#F0EDE4]/65'
                     }`}
                   >
                     Outcomes
@@ -236,46 +236,46 @@ export default function Products() {
                 {rightTab === 'specs' ? (
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
                     <div className="md:col-span-7 space-y-4">
-                      <div className="rounded-xl border border-[#0A0A0A]/10 dark:border-[#414141]/50 bg-[#FAF8F2] dark:bg-[#0A0A0A] p-4">
-                        <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#414141] dark:text-[#E9CA32]">
+                      <div className="rounded-xl border border-[#414141]/50 bg-[#0A0A0A] p-4">
+                        <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#E9CA32]">
                           Execution Summary
                         </p>
-                        <p className="text-xs sm:text-[13px] leading-relaxed text-[#0A0A0A] dark:text-[#F0EDE4]/90">
+                        <p className="text-xs sm:text-[13px] leading-relaxed text-[#F0EDE4]/90">
                           {active.summary}
                         </p>
-                        <p className="mt-2.5 text-xs leading-relaxed text-[#414141] dark:text-[#F0EDE4]/60">
+                        <p className="mt-2.5 text-xs leading-relaxed text-[#F0EDE4]/60">
                           {active.details}
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-between rounded-xl border border-[#0A0A0A]/10 dark:border-[#414141]/50 bg-[#FAF8F2] dark:bg-[#0A0A0A] px-4 py-3 text-xs">
-                        <span className="text-[#414141] dark:text-[#F0EDE4]/65">Core Stack</span>
-                        <span className="font-mono font-medium text-[#0A0A0A] dark:text-[#F0EDE4]">
+                      <div className="flex items-center justify-between rounded-xl border border-[#414141]/50 bg-[#0A0A0A] px-4 py-3 text-xs">
+                        <span className="text-[#F0EDE4]/65">Core Stack</span>
+                        <span className="font-mono font-medium text-[#F0EDE4]">
                           {active.stack}
                         </span>
                       </div>
                     </div>
 
                     <div className="md:col-span-5 space-y-3">
-                      <div className="rounded-xl border border-[#0A0A0A]/10 dark:border-[#414141]/50 bg-[#FAF8F2] dark:bg-[#0A0A0A] p-3.5">
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#414141] dark:text-[#F0EDE4]/50">
+                      <div className="rounded-xl border border-[#414141]/50 bg-[#0A0A0A] p-3.5">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#F0EDE4]/50">
                           Timeline
                         </span>
-                        <p className="mt-1 text-sm font-semibold text-[#0A0A0A] dark:text-[#F0EDE4]">
+                        <p className="mt-1 text-sm font-semibold text-[#F0EDE4]">
                           {active.timeline}
                         </p>
                       </div>
 
-                      <div className="rounded-xl border border-[#0A0A0A]/10 dark:border-[#414141]/50 bg-[#FAF8F2] dark:bg-[#0A0A0A] p-3.5">
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#414141] dark:text-[#F0EDE4]/50">
+                      <div className="rounded-xl border border-[#414141]/50 bg-[#0A0A0A] p-3.5">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#F0EDE4]/50">
                           Assigned Pod
                         </span>
-                        <p className="mt-1 text-sm font-semibold text-[#0A0A0A] dark:text-[#F0EDE4]">
+                        <p className="mt-1 text-sm font-semibold text-[#F0EDE4]">
                           {active.pod}
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-between rounded-xl border border-[#0A0A0A]/10 dark:border-[#414141]/50 bg-[#0A0A0A] dark:bg-[#292929] p-3.5 text-[#F0EDE4]">
+                      <div className="flex items-center justify-between rounded-xl border border-[#414141]/50 bg-[#292929] p-3.5 text-[#F0EDE4]">
                         <span className="text-xs text-[#F0EDE4]/70">{active.kpiLabel}</span>
                         <span className="font-mono text-base font-semibold text-[#E9CA32]">
                           {active.kpiValue}
@@ -285,26 +285,26 @@ export default function Products() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="rounded-xl border border-[#0A0A0A]/10 dark:border-[#414141]/50 bg-[#FAF8F2] dark:bg-[#0A0A0A] p-4">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#414141] dark:text-[#F0EDE4]/50">
+                    <div className="rounded-xl border border-[#414141]/50 bg-[#0A0A0A] p-4">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#F0EDE4]/50">
                         Stage Status
                       </span>
-                      <div className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A0A0A] dark:text-[#E9CA32]">
+                      <div className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#E9CA32]">
                         <CheckCircle2 className="h-4 w-4" />
                         {active.status}
                       </div>
                     </div>
 
-                    <div className="rounded-xl border border-[#0A0A0A]/10 dark:border-[#414141]/50 bg-[#FAF8F2] dark:bg-[#0A0A0A] p-4">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#414141] dark:text-[#F0EDE4]/50">
+                    <div className="rounded-xl border border-[#414141]/50 bg-[#0A0A0A] p-4">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#F0EDE4]/50">
                         {active.kpiLabel}
                       </span>
-                      <p className="mt-2 font-mono text-2xl font-semibold text-[#0A0A0A] dark:text-[#F0EDE4]">
+                      <p className="mt-2 font-mono text-2xl font-semibold text-[#F0EDE4]">
                         {active.kpiValue}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-[#0A0A0A]/10 dark:border-[#414141]/50 bg-[#0A0A0A] dark:bg-[#292929] p-4 text-[#F0EDE4]">
+                    <div className="rounded-xl border border-[#414141]/50 bg-[#292929] p-4 text-[#F0EDE4]">
                       <span className="font-mono text-[10px] uppercase tracking-wider text-[#F0EDE4]/60">
                         Sprint Cadence
                       </span>

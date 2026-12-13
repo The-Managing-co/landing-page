@@ -81,7 +81,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative z-20 w-full overflow-hidden bg-white dark:bg-[#0A0A0A] text-[#0A0A0A] dark:text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 transition-colors duration-300"
+      className="relative z-20 w-full overflow-hidden bg-[#0A0A0A] text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6"
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeader
@@ -90,7 +90,7 @@ export default function Services() {
           title={
             <>
               Four core disciplines, <br />
-              <span className="text-[#414141] dark:text-[#E9CA32]">one engineering standard.</span>
+              <span className="text-[#E9CA32]">one engineering standard.</span>
             </>
           }
           description="Every project combines senior architecture, crisp UI craft, and measurable commercial outcomes."
@@ -99,7 +99,7 @@ export default function Services() {
         {/* Hairline-Aligned 2x2 Capabilities Grid */}
         <div
           data-aos="fade-up"
-          className="overflow-hidden rounded-2xl border border-[#0A0A0A]/12 dark:border-[#414141]/60 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:grid-rows-2 bg-[#0A0A0A]/10 dark:bg-[#414141]/55 gap-px"
+          className="overflow-hidden rounded-2xl border border-[#414141]/60 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:grid-rows-2 bg-[#414141]/55 gap-px"
         >
           {SERVICES_DATA.map((service) => (
             <Link
@@ -107,8 +107,8 @@ export default function Services() {
               href="#contact"
               className={`group flex min-h-[300px] sm:min-h-[320px] flex-col justify-between p-6 sm:p-8 transition-colors duration-200 ${
                 service.featured
-                  ? 'bg-[#0A0A0A] dark:bg-[#141414] text-[#F0EDE4] hover:bg-[#141414] dark:hover:bg-[#1B1B1B]'
-                  : 'bg-white dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-[#F0EDE4] hover:bg-[#FAF8F2] dark:hover:bg-[#141414]'
+                  ? 'bg-[#141414] text-[#F0EDE4] hover:bg-[#1B1B1B]'
+                  : 'bg-[#0D0D0D] text-[#F0EDE4] hover:bg-[#141414]'
               }`}
             >
               <div>
@@ -117,14 +117,14 @@ export default function Services() {
                     className={`flex h-10 w-10 items-center justify-center rounded-full ${
                       service.featured
                         ? 'bg-[#E9CA32] text-[#0A0A0A]'
-                        : 'bg-[#F0EDE4] dark:bg-[#292929] text-[#0A0A0A] dark:text-[#E9CA32]'
+                        : 'bg-[#292929] text-[#E9CA32]'
                     }`}
                   >
                     {service.icon}
                   </div>
                   <span
                     className={`font-mono text-xs ${
-                      service.featured ? 'text-[#E9CA32]' : 'text-[#414141] dark:text-[#F0EDE4]/45'
+                      service.featured ? 'text-[#E9CA32]' : 'text-[#F0EDE4]/45'
                     }`}
                   >
                     /{service.code}
@@ -138,7 +138,7 @@ export default function Services() {
                   className={`mt-2.5 max-w-md text-xs sm:text-[13px] leading-relaxed ${
                     service.featured
                       ? 'text-[#F0EDE4]/70'
-                      : 'text-[#414141] dark:text-[#F0EDE4]/65'
+                      : 'text-[#F0EDE4]/65'
                   }`}
                 >
                   {service.description}
@@ -157,8 +157,8 @@ export default function Services() {
                         height={28}
                         className={`h-7 w-7 rounded-full object-cover ring-2 ${
                           service.featured
-                            ? 'ring-[#0A0A0A] dark:ring-[#141414]'
-                            : 'ring-white dark:ring-[#0D0D0D]'
+                            ? 'ring-[#141414]'
+                            : 'ring-[#0D0D0D]'
                         }`}
                       />
                     ))}
@@ -167,7 +167,7 @@ export default function Services() {
                     className={`font-mono text-[10px] uppercase tracking-wider hidden sm:inline ${
                       service.featured
                         ? 'text-[#F0EDE4]/60'
-                        : 'text-[#414141]/80 dark:text-[#F0EDE4]/50'
+                        : 'text-[#F0EDE4]/50'
                     }`}
                   >
                     {service.deliverables}
@@ -178,7 +178,7 @@ export default function Services() {
                   className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 ${
                     service.featured
                       ? 'border-white/15 bg-white/5 text-[#E9CA32] group-hover:bg-[#E9CA32] group-hover:text-[#0A0A0A]'
-                      : 'border-[#0A0A0A]/15 dark:border-[#414141] text-[#0A0A0A] dark:text-[#F0EDE4] group-hover:bg-[#0A0A0A] group-hover:text-[#F0EDE4] dark:group-hover:bg-[#E9CA32] dark:group-hover:text-[#0A0A0A]'
+                      : 'border-[#414141] text-[#F0EDE4] group-hover:bg-[#E9CA32] group-hover:text-[#0A0A0A]'
                   }`}
                 >
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

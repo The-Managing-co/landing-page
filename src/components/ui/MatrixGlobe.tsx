@@ -78,15 +78,6 @@ export default function MatrixGlobe() {
     let frameId = 0;
     let width = 0;
     let height = 0;
-    let isDark = document.documentElement.classList.contains('dark');
-
-    const observer = new MutationObserver(() => {
-      isDark = document.documentElement.classList.contains('dark');
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class'],
-    });
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -172,7 +163,7 @@ export default function MatrixGlobe() {
             ctx.lineTo(px, py);
           }
         }
-        ctx.strokeStyle = isDark ? 'rgba(233, 202, 50, 0.07)' : 'rgba(10, 10, 10, 0.05)';
+        ctx.strokeStyle = 'rgba(233, 202, 50, 0.07)';
         ctx.stroke();
       }
 
@@ -204,9 +195,7 @@ export default function MatrixGlobe() {
         if (pxData.isNode) {
           const pulse = 0.72 + Math.sin(time + pxData.phase) * 0.28;
           const size = Math.max(3, Math.round(4.2 * scale));
-          ctx.fillStyle = isDark
-            ? `rgba(233, 202, 50, ${Math.min(1, alpha * 1.65 * pulse)})`
-            : `rgba(202, 138, 4, ${Math.min(1, alpha * 1.3 * pulse)})`;
+          ctx.fillStyle = `rgba(233, 202, 50, ${Math.min(1, alpha * 1.65 * pulse)})`;
           ctx.fillRect(
             Math.round(screenX - size / 2),
             Math.round(screenY - size / 2),
@@ -215,9 +204,7 @@ export default function MatrixGlobe() {
           );
         } else if (pxData.isLand) {
           const size = Math.max(2.5, Math.round(3.4 * scale));
-          ctx.fillStyle = isDark
-            ? `rgba(240, 237, 228, ${Math.min(0.92, alpha * 1.1)})`
-            : `rgba(10, 10, 10, ${Math.min(0.58, alpha * 0.7)})`;
+          ctx.fillStyle = `rgba(240, 237, 228, ${Math.min(0.92, alpha * 1.1)})`;
           ctx.fillRect(
             Math.round(screenX - size / 2),
             Math.round(screenY - size / 2),
@@ -226,9 +213,7 @@ export default function MatrixGlobe() {
           );
         } else {
           const size = Math.max(1.5, Math.round(2 * scale));
-          ctx.fillStyle = isDark
-            ? `rgba(240, 237, 228, ${alpha * 0.16})`
-            : `rgba(10, 10, 10, ${alpha * 0.1})`;
+          ctx.fillStyle = `rgba(240, 237, 228, ${alpha * 0.16})`;
           ctx.fillRect(
             Math.round(screenX - size / 2),
             Math.round(screenY - size / 2),
@@ -247,7 +232,6 @@ export default function MatrixGlobe() {
 
     return () => {
       window.removeEventListener('resize', resize);
-      observer.disconnect();
       if (frameId) cancelAnimationFrame(frameId);
     };
   }, []);

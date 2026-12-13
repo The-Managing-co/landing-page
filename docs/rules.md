@@ -22,7 +22,7 @@
 ## 3. Design & Theme Rules
 
 - Stick to the brand palette (`#0A0A0A`, `#292929`, `#414141`, `#E9CA32`, `#F0EDE4`).
-- Support both Light Mode and Dark Mode (`dark:*` classes) in every component you create or edit.
+- Keep UI strictly Dark Mode only (no Light Mode or theme toggle).
 - Use `max-w-6xl` for grid alignment in new or refactored sections.
 - Use `next/image` for new images with proper `alt`, `width`/`height` or `fill` + `sizes`.
 

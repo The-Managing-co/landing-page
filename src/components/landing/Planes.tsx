@@ -68,7 +68,7 @@ export default function Planes() {
   return (
     <section
       id="pricing"
-      className="relative z-20 w-full overflow-hidden bg-[#FAF8F2] dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 border-y border-[#0A0A0A]/10 dark:border-[#414141]/55 transition-colors duration-300"
+      className="relative z-20 w-full overflow-hidden bg-[#0D0D0D] text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 border-y border-[#414141]/55"
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeader
@@ -78,7 +78,7 @@ export default function Planes() {
           title={
             <>
               Transparent engagement, <br className="hidden sm:block" />
-              <span className="text-[#414141] dark:text-[#E9CA32]">built for velocity.</span>
+              <span className="text-[#E9CA32]">built for velocity.</span>
             </>
           }
           description="Predictable sprint and retainer models structured around real engineering output."
@@ -91,8 +91,8 @@ export default function Planes() {
             onClick={() => setIsQuarterly(false)}
             className={`transition-colors cursor-pointer ${
               !isQuarterly
-                ? 'text-[#0A0A0A] dark:text-[#F0EDE4]'
-                : 'text-[#414141]/60 dark:text-[#F0EDE4]/45 hover:text-[#0A0A0A]'
+                ? 'text-[#F0EDE4]'
+                : 'text-[#F0EDE4]/45 hover:text-[#F0EDE4]'
             }`}
           >
             Monthly
@@ -104,7 +104,7 @@ export default function Planes() {
             aria-checked={isQuarterly}
             aria-label="Toggle quarterly discount"
             onClick={() => setIsQuarterly((prev) => !prev)}
-            className="relative h-6 w-11 rounded-full border border-[#0A0A0A]/15 dark:border-[#414141] bg-[#0A0A0A] dark:bg-[#292929] p-0.5 transition-colors cursor-pointer"
+            className="relative h-6 w-11 rounded-full border border-[#414141] bg-[#292929] p-0.5 transition-colors cursor-pointer"
           >
             <span
               className={`block h-4 w-4 rounded-full bg-[#E9CA32] shadow-sm transition-transform duration-200 ${
@@ -118,8 +118,8 @@ export default function Planes() {
             onClick={() => setIsQuarterly(true)}
             className={`flex items-center gap-2 transition-colors cursor-pointer ${
               isQuarterly
-                ? 'text-[#0A0A0A] dark:text-[#F0EDE4]'
-                : 'text-[#414141]/60 dark:text-[#F0EDE4]/45 hover:text-[#0A0A0A]'
+                ? 'text-[#F0EDE4]'
+                : 'text-[#F0EDE4]/45 hover:text-[#F0EDE4]'
             }`}
           >
             <span>Quarterly</span>
@@ -140,8 +140,8 @@ export default function Planes() {
                 key={plan.id}
                 className={`flex flex-col justify-between rounded-2xl border p-6 sm:p-7 transition-all duration-200 ${
                   plan.featured
-                    ? 'border-[#E9CA32]/60 bg-[#0A0A0A] dark:bg-[#141414] text-[#F0EDE4] shadow-xl'
-                    : 'border-[#0A0A0A]/12 dark:border-[#414141]/60 bg-white dark:bg-[#111111] text-[#0A0A0A] dark:text-[#F0EDE4] shadow-sm'
+                    ? 'border-[#E9CA32]/60 bg-[#141414] text-[#F0EDE4] shadow-xl'
+                    : 'border-[#414141]/60 bg-[#111111] text-[#F0EDE4] shadow-sm'
                 }`}
               >
                 <div>
@@ -151,7 +151,7 @@ export default function Planes() {
                       className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium ${
                         plan.featured
                           ? 'bg-[#E9CA32] text-[#0A0A0A]'
-                          : 'border border-[#0A0A0A]/10 dark:border-white/10 bg-[#FAF8F2] dark:bg-[#292929] text-[#414141] dark:text-[#F0EDE4]/75'
+                          : 'border border-white/10 bg-[#292929] text-[#F0EDE4]/75'
                       }`}
                     >
                       {plan.badge}
@@ -167,7 +167,7 @@ export default function Planes() {
                         className={`text-xs ${
                           plan.featured
                             ? 'text-[#F0EDE4]/60'
-                            : 'text-[#414141] dark:text-[#F0EDE4]/55'
+                            : 'text-[#F0EDE4]/55'
                         }`}
                       >
                         / month
@@ -179,7 +179,7 @@ export default function Planes() {
                     className={`mb-5 flex items-center gap-1.5 text-[11px] ${
                       plan.featured
                         ? 'text-[#F0EDE4]/60'
-                        : 'text-[#414141] dark:text-[#F0EDE4]/55'
+                        : 'text-[#F0EDE4]/55'
                     }`}
                   >
                     <CreditCard className="h-3.5 w-3.5" />
@@ -196,7 +196,7 @@ export default function Planes() {
                     className={`mb-6 text-xs leading-relaxed ${
                       plan.featured
                         ? 'text-[#F0EDE4]/75'
-                        : 'text-[#414141] dark:text-[#F0EDE4]/65'
+                        : 'text-[#F0EDE4]/65'
                     }`}
                   >
                     {plan.description}
@@ -207,7 +207,7 @@ export default function Planes() {
                     className={`mb-6 flex w-full items-center justify-center rounded-full py-2.5 text-xs sm:text-sm font-medium transition-all active:scale-95 ${
                       plan.featured
                         ? 'bg-[#E9CA32] text-[#0A0A0A] hover:bg-[#f0d54a]'
-                        : 'bg-[#0A0A0A] text-[#F0EDE4] hover:bg-[#292929] dark:bg-[#292929] dark:hover:bg-[#414141]'
+                        : 'bg-[#292929] text-[#F0EDE4] hover:bg-[#414141]'
                     }`}
                   >
                     {isCustom ? 'Book Architecture Call' : 'Get Started'}
@@ -218,15 +218,13 @@ export default function Planes() {
                   className={`space-y-3 border-t pt-5 text-xs ${
                     plan.featured
                       ? 'border-white/10 text-[#F0EDE4]/85'
-                      : 'border-[#0A0A0A]/10 dark:border-white/10 text-[#414141] dark:text-[#F0EDE4]/75'
+                      : 'border-white/10 text-[#F0EDE4]/75'
                   }`}
                 >
                   {plan.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5">
                       <Check
-                        className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                          plan.featured ? 'text-[#E9CA32]' : 'text-[#0A0A0A] dark:text-[#E9CA32]'
-                        }`}
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E9CA32]"
                       />
                       <span>{feat}</span>
                     </li>

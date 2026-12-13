@@ -27,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className={`${geistSans.className} font-sans antialiased bg-white text-zinc-950 dark:bg-[#09090b] dark:text-neutral-100 selection:bg-cyan-500 selection:text-black transition-colors duration-300`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} dark`}>
+      <body className={`${geistSans.className} font-sans antialiased bg-[#0A0A0A] text-[#F0EDE4] selection:bg-[#E9CA32] selection:text-[#0A0A0A]`}>
         <AosInit />
         {children}
       </body>

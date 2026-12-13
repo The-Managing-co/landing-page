@@ -72,7 +72,7 @@ const TESTIMONIALS: TestimonialItem[] = [
 
 export default function Testimonials() {
   return (
-    <section className="relative z-20 w-full overflow-hidden bg-white dark:bg-[#0A0A0A] text-[#0A0A0A] dark:text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 transition-colors duration-300">
+    <section className="relative z-20 w-full overflow-hidden bg-[#0A0A0A] text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           index="05"
@@ -81,7 +81,7 @@ export default function Testimonials() {
           title={
             <>
               Trusted by founders <br className="hidden sm:block" />
-              &amp; <span className="text-[#414141] dark:text-[#E9CA32]">product leaders.</span>
+              &amp; <span className="text-[#E9CA32]">product leaders.</span>
             </>
           }
           description="What teams across Web, AI, Mobile, and SEO engagements say about shipping with The Managing Co."
@@ -90,37 +90,37 @@ export default function Testimonials() {
         {/* Uniform 3x2 Hairline-Joined Testimonials Grid */}
         <div
           data-aos="fade-up"
-          className="overflow-hidden rounded-2xl border border-[#0A0A0A]/12 dark:border-[#414141]/60 grid grid-cols-1 md:grid-cols-3 bg-[#0A0A0A]/10 dark:bg-[#414141]/55 gap-px"
+          className="overflow-hidden rounded-2xl border border-[#414141]/60 grid grid-cols-1 md:grid-cols-3 bg-[#414141]/55 gap-px"
         >
           {TESTIMONIALS.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between bg-white dark:bg-[#0D0D0D] p-6 sm:p-7 transition-colors hover:bg-[#FAF8F2] dark:hover:bg-[#141414]"
+              className="flex flex-col justify-between bg-[#0D0D0D] p-6 sm:p-7 transition-colors hover:bg-[#141414]"
             >
               <div>
-                <div className="mb-4 flex items-center gap-0.5 text-[#0A0A0A] dark:text-[#E9CA32]">
+                <div className="mb-4 flex items-center gap-0.5 text-[#E9CA32]">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="h-3.5 w-3.5 fill-current" />
                   ))}
                 </div>
-                <p className="text-xs sm:text-[13px] leading-relaxed text-[#414141] dark:text-[#F0EDE4]/80">
+                <p className="text-xs sm:text-[13px] leading-relaxed text-[#F0EDE4]/80">
                   &ldquo;{item.content}&rdquo;
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center gap-3 pt-4 border-t border-[#0A0A0A]/8 dark:border-white/10">
+              <div className="mt-6 flex items-center gap-3 pt-4 border-t border-white/10">
                 <Image
                   src={item.avatar}
                   alt={item.name}
                   width={36}
                   height={36}
-                  className="h-9 w-9 rounded-full object-cover ring-1 ring-[#0A0A0A]/10 dark:ring-white/15"
+                  className="h-9 w-9 rounded-full object-cover ring-1 ring-white/15"
                 />
                 <div>
-                  <h3 className="text-xs sm:text-sm font-semibold text-[#0A0A0A] dark:text-[#F0EDE4]">
+                  <h3 className="text-xs sm:text-sm font-semibold text-[#F0EDE4]">
                     {item.name}
                   </h3>
-                  <p className="text-[11px] text-[#414141] dark:text-[#F0EDE4]/55">{item.role}</p>
+                  <p className="text-[11px] text-[#F0EDE4]/55">{item.role}</p>
                 </div>
               </div>
             </div>

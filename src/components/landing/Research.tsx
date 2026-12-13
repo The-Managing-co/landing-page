@@ -35,7 +35,7 @@ const STORIES = [
 
 export default function Research() {
   return (
-    <section className="relative z-20 w-full overflow-hidden bg-[#FAF8F2] dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 border-t border-[#0A0A0A]/10 dark:border-[#414141]/55 transition-colors duration-300">
+    <section className="relative z-20 w-full overflow-hidden bg-[#0D0D0D] text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 border-t border-[#414141]/55">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           index="08"
@@ -43,7 +43,7 @@ export default function Research() {
           align="center"
           title={
             <>
-              Research &amp; <span className="text-[#414141] dark:text-[#E9CA32]">engineering notes.</span>
+              Research &amp; <span className="text-[#E9CA32]">engineering notes.</span>
             </>
           }
           description="Field notes from our engineering and growth pods across Web, AI, Mobile, and SEO."
@@ -57,7 +57,7 @@ export default function Research() {
               className="group flex flex-col focus:outline-none"
             >
               {/* Brand-Palette Visual Card */}
-              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-[#0A0A0A]/12 dark:border-[#414141]/60 shadow-sm transition-transform duration-300 group-hover:-translate-y-1">
+              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-[#414141]/60 shadow-sm transition-transform duration-300 group-hover:-translate-y-1">
                 {story.variant === 'photo' && (
                   <>
                     <Image
@@ -111,14 +111,14 @@ export default function Research() {
 
               <div className="mt-4 flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-base font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F0EDE4] group-hover:text-[#414141] dark:group-hover:text-[#E9CA32] transition-colors">
+                  <h3 className="text-base font-semibold tracking-tight text-[#F0EDE4] group-hover:text-[#E9CA32] transition-colors">
                     {story.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#414141] dark:text-[#F0EDE4]/65">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#F0EDE4]/65">
                     {story.summary}
                   </p>
                 </div>
-                <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[#414141] dark:text-[#E9CA32] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[#E9CA32] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </Link>
           ))}

@@ -17,16 +17,13 @@ export default function HorizonArc() {
           h-[1600px] sm:h-[1800px] md:h-[1900px]
           w-[260%] sm:w-[230%] md:w-[210%]
           -translate-x-1/2 rounded-[50%] overflow-hidden
-          border-t-[1.5px] border-[#E9CA32]/65 dark:border-[#E9CA32]/85
-          bg-gradient-to-b from-[#F0EDE4]/45 via-white to-white
-          dark:bg-none
-          shadow-[0_-14px_45px_rgba(233,202,50,0.10)]
-          dark:shadow-[0_-2px_8px_-1px_rgba(233,202,50,0.65),0_-10px_30px_-4px_rgba(233,202,50,0.28),0_-26px_65px_-12px_rgba(233,202,50,0.12)]
+          border-t-[1.5px] border-[#E9CA32]/85
+          shadow-[0_-2px_8px_-1px_rgba(233,202,50,0.65),0_-10px_30px_-4px_rgba(233,202,50,0.28),0_-26px_65px_-12px_rgba(233,202,50,0.12)]
         "
       >
-        {/* Dark Mode Deep Black + Graphite Inner Dome Surface */}
+        {/* Deep Black + Graphite Inner Dome Surface */}
         <div
-          className="hidden dark:block absolute inset-0"
+          className="absolute inset-0"
           style={{
             background: `
               radial-gradient(

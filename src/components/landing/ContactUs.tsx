@@ -21,18 +21,18 @@ export default function ContactUs() {
   };
 
   const inputClasses =
-    'w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F2] dark:bg-[#1A1A1A] border border-[#0A0A0A]/12 dark:border-[#414141]/70 text-[#0A0A0A] dark:text-[#F0EDE4] placeholder:text-[#414141]/50 dark:placeholder:text-[#F0EDE4]/35 text-xs focus:outline-none focus:border-[#0A0A0A] dark:focus:border-[#E9CA32] transition-colors';
+    'w-full px-3.5 py-2.5 rounded-xl bg-[#1A1A1A] border border-[#414141]/70 text-[#F0EDE4] placeholder:text-[#F0EDE4]/35 text-xs focus:outline-none focus:border-[#E9CA32] transition-colors';
 
   return (
     <section
       id="contact"
-      className="relative z-20 w-full overflow-hidden bg-white dark:bg-[#0A0A0A] text-[#0A0A0A] dark:text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 transition-colors duration-300"
+      className="relative z-20 w-full overflow-hidden bg-[#0A0A0A] text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6"
     >
       <div className="mx-auto max-w-6xl">
         {/* Main Split Contact Container */}
         <div
           data-aos="fade-up"
-          className="relative overflow-hidden rounded-3xl border border-[#0A0A0A]/12 dark:border-[#414141]/70 bg-[#0A0A0A] dark:bg-[#121212] text-[#F0EDE4] p-6 sm:p-10 lg:p-12 shadow-2xl"
+          className="relative overflow-hidden rounded-3xl border border-[#414141]/70 bg-[#121212] text-[#F0EDE4] p-6 sm:p-10 lg:p-12 shadow-2xl"
         >
           {/* Subtle Brand Yellow & Graphite Ambient Glow */}
           <div
@@ -102,16 +102,16 @@ export default function ContactUs() {
 
             {/* Right Column: Clean Form Card */}
             <div className="lg:col-span-6 flex justify-center lg:justify-end">
-              <div className="w-full max-w-[460px] rounded-2xl bg-white dark:bg-[#0A0A0A] border border-white/15 p-6 sm:p-7 text-[#0A0A0A] dark:text-[#F0EDE4] shadow-2xl">
+              <div className="w-full max-w-[460px] rounded-2xl bg-[#0A0A0A] border border-white/15 p-6 sm:p-7 text-[#F0EDE4] shadow-2xl">
                 {isSubmitted ? (
                   <div className="py-10 text-center flex flex-col items-center justify-center">
-                    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#E9CA32]/20 text-[#0A0A0A] dark:text-[#E9CA32]">
+                    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#E9CA32]/20 text-[#E9CA32]">
                       <CheckCircle2 className="h-6 w-6" />
                     </div>
-                    <h3 className="text-lg font-semibold text-[#0A0A0A] dark:text-[#F0EDE4] mb-1">
+                    <h3 className="text-lg font-semibold text-[#F0EDE4] mb-1">
                       Inquiry Received
                     </h3>
-                    <p className="text-xs text-[#414141] dark:text-[#F0EDE4]/70 mb-5 leading-relaxed max-w-xs">
+                    <p className="text-xs text-[#F0EDE4]/70 mb-5 leading-relaxed max-w-xs">
                       Thank you, <span className="font-semibold">{formData.firstName}</span>. Our team will respond within one business day.
                     </p>
                     <button
@@ -126,7 +126,7 @@ export default function ContactUs() {
                           message: '',
                         });
                       }}
-                      className="rounded-full bg-[#0A0A0A] dark:bg-[#E9CA32] px-5 py-2 text-xs font-medium text-[#F0EDE4] dark:text-[#0A0A0A] hover:opacity-90 transition-opacity cursor-pointer"
+                      className="rounded-full bg-[#E9CA32] px-5 py-2 text-xs font-medium text-[#0A0A0A] hover:opacity-90 transition-opacity cursor-pointer"
                     >
                       Send Another
                     </button>
@@ -135,7 +135,7 @@ export default function ContactUs() {
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-medium text-[#0A0A0A] dark:text-[#F0EDE4]/85 mb-1.5">
+                        <label className="block text-[11px] font-medium text-[#F0EDE4]/85 mb-1.5">
                           First Name
                         </label>
                         <input
@@ -149,7 +149,7 @@ export default function ContactUs() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-medium text-[#0A0A0A] dark:text-[#F0EDE4]/85 mb-1.5">
+                        <label className="block text-[11px] font-medium text-[#F0EDE4]/85 mb-1.5">
                           Last Name
                         </label>
                         <input
@@ -163,7 +163,7 @@ export default function ContactUs() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-medium text-[#0A0A0A] dark:text-[#F0EDE4]/85 mb-1.5">
+                      <label className="block text-[11px] font-medium text-[#F0EDE4]/85 mb-1.5">
                         Company
                       </label>
                       <input
@@ -176,7 +176,7 @@ export default function ContactUs() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-medium text-[#0A0A0A] dark:text-[#F0EDE4]/85 mb-1.5">
+                      <label className="block text-[11px] font-medium text-[#F0EDE4]/85 mb-1.5">
                         Work Email
                       </label>
                       <input
@@ -190,7 +190,7 @@ export default function ContactUs() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-medium text-[#0A0A0A] dark:text-[#F0EDE4]/85 mb-1.5">
+                      <label className="block text-[11px] font-medium text-[#F0EDE4]/85 mb-1.5">
                         Project Scope
                       </label>
                       <textarea
@@ -204,7 +204,7 @@ export default function ContactUs() {
 
                     <button
                       type="submit"
-                      className="w-full rounded-full bg-[#0A0A0A] dark:bg-[#E9CA32] py-3 text-xs sm:text-sm font-medium text-[#F0EDE4] dark:text-[#0A0A0A] hover:bg-[#292929] dark:hover:bg-[#f0d54a] transition-all active:scale-[0.99] cursor-pointer"
+                      className="w-full rounded-full bg-[#E9CA32] py-3 text-xs sm:text-sm font-medium text-[#0A0A0A] hover:bg-[#f0d54a] transition-all active:scale-[0.99] cursor-pointer"
                     >
                       Send Message
                     </button>

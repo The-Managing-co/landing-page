@@ -69,7 +69,7 @@ export default function Work() {
   return (
     <section
       id="work"
-      className="relative z-20 w-full overflow-hidden bg-[#FAF8F2] dark:bg-[#0D0D0D] text-[#0A0A0A] dark:text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 border-y border-[#0A0A0A]/10 dark:border-[#414141]/55 transition-colors duration-300"
+      className="relative z-20 w-full overflow-hidden bg-[#0D0D0D] text-[#F0EDE4] py-20 sm:py-24 px-4 sm:px-6 border-y border-[#414141]/55"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
@@ -79,27 +79,27 @@ export default function Work() {
               eyebrow="Selected Work"
               title={
                 <>
-                  Built by <span className="text-[#414141] dark:text-[#E9CA32]">The Managing Co.</span>
+                  Built by <span className="text-[#E9CA32]">The Managing Co.</span>
                 </>
               }
             />
           </div>
 
           {/* Search Pill */}
-          <div className="flex items-center justify-between rounded-full border border-[#0A0A0A]/15 dark:border-[#414141] bg-white dark:bg-[#141414] px-4 py-2 w-full sm:w-64 shadow-sm md:mb-10">
+          <div className="flex items-center justify-between rounded-full border border-[#414141] bg-[#141414] px-4 py-2 w-full sm:w-64 shadow-sm md:mb-10">
             <input
               type="text"
               placeholder="Filter projects (AI, Mobile, SEO)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent text-xs text-[#0A0A0A] dark:text-[#F0EDE4] placeholder-[#414141]/60 dark:placeholder-[#F0EDE4]/40 outline-none"
+              className="w-full bg-transparent text-xs text-[#F0EDE4] placeholder-[#F0EDE4]/40 outline-none"
             />
-            <Search className="h-3.5 w-3.5 shrink-0 text-[#414141] dark:text-[#F0EDE4]/60 ml-2" />
+            <Search className="h-3.5 w-3.5 shrink-0 text-[#F0EDE4]/60 ml-2" />
           </div>
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-[#0A0A0A]/10 dark:border-[#414141]/60 bg-white dark:bg-[#141414] p-10 text-center text-sm text-[#414141] dark:text-[#F0EDE4]/65">
+          <div className="rounded-2xl border border-[#414141]/60 bg-[#141414] p-10 text-center text-sm text-[#F0EDE4]/65">
             No case studies matched &ldquo;{searchQuery}&rdquo;. Try clearing the filter.
           </div>
         ) : (
@@ -107,7 +107,7 @@ export default function Work() {
             {filtered.map((project) => (
               <div
                 key={project.id}
-                className="group relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl border border-[#0A0A0A]/12 dark:border-[#414141]/60 bg-white dark:bg-[#141414] shadow-sm hover:shadow-xl transition-all duration-300"
+                className="group relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl border border-[#414141]/60 bg-[#141414] shadow-sm hover:shadow-xl transition-all duration-300"
               >
                 {/* Top Badges */}
                 <div className="relative z-10 flex items-center justify-between p-4 sm:p-5">
@@ -115,18 +115,18 @@ export default function Work() {
                     type="button"
                     onClick={() => toggleFavorite(project.id)}
                     aria-label={`Bookmark ${project.title}`}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#0A0A0A]/10 dark:border-white/15 bg-white/90 dark:bg-[#0A0A0A]/80 backdrop-blur-md transition-colors cursor-pointer"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0A0A0A]/80 backdrop-blur-md transition-colors cursor-pointer"
                   >
                     <Heart
                       className={`h-3.5 w-3.5 transition-colors ${
                         favorites[project.id]
                           ? 'fill-[#E9CA32] text-[#E9CA32]'
-                          : 'text-[#414141] dark:text-[#F0EDE4]/70'
+                          : 'text-[#F0EDE4]/70'
                       }`}
                     />
                   </button>
 
-                  <span className="rounded-full border border-[#0A0A0A]/10 dark:border-[#E9CA32]/30 bg-[#FAF8F2] dark:bg-[#0A0A0A]/85 px-3 py-1 font-mono text-[10px] font-medium text-[#0A0A0A] dark:text-[#E9CA32]">
+                  <span className="rounded-full border border-[#E9CA32]/30 bg-[#0A0A0A]/85 px-3 py-1 font-mono text-[10px] font-medium text-[#E9CA32]">
                     {project.outcome}
                   </span>
                 </div>
@@ -152,7 +152,7 @@ export default function Work() {
 
                   {project.type === 'mobile' && (
                     <div className="grid w-full grid-cols-2 gap-2.5">
-                      <div className="rounded-xl border border-[#0A0A0A]/10 dark:border-white/10 bg-[#0A0A0A] p-3 text-[#F0EDE4]">
+                      <div className="rounded-xl border border-white/10 bg-[#0A0A0A] p-3 text-[#F0EDE4]">
                         <div className="mb-2 h-14 rounded-lg bg-[#E9CA32] p-2 flex items-end">
                           <span className="font-mono text-[9px] font-semibold text-[#0A0A0A]">
                             KINETIX
@@ -160,7 +160,7 @@ export default function Work() {
                         </div>
                         <div className="h-1.5 w-10 rounded bg-[#414141]" />
                       </div>
-                      <div className="rounded-xl border border-[#0A0A0A]/10 dark:border-white/10 bg-[#FAF8F2] dark:bg-[#1E1E1E] p-3 flex flex-col justify-between">
+                      <div className="rounded-xl border border-white/10 bg-[#1E1E1E] p-3 flex flex-col justify-between">
                         <div className="relative h-14 overflow-hidden rounded-lg">
                           <Image
                             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80"
@@ -170,7 +170,7 @@ export default function Work() {
                             sizes="150px"
                           />
                         </div>
-                        <span className="mt-2 block rounded bg-[#0A0A0A] dark:bg-[#E9CA32] py-1 text-center font-mono text-[9px] font-medium text-[#F0EDE4] dark:text-[#0A0A0A]">
+                        <span className="mt-2 block rounded bg-[#E9CA32] py-1 text-center font-mono text-[9px] font-medium text-[#0A0A0A]">
                           Synced
                         </span>
                       </div>
@@ -178,12 +178,12 @@ export default function Work() {
                   )}
 
                   {project.type === 'seo-saas' && (
-                    <div className="w-full rounded-xl border border-[#0A0A0A]/10 dark:border-white/10 bg-[#FAF8F2] dark:bg-[#1B1B1B] p-4">
-                      <div className="mb-3 flex items-center justify-between border-b border-[#0A0A0A]/10 dark:border-white/10 pb-2">
-                        <span className="font-mono text-[10px] font-semibold text-[#0A0A0A] dark:text-[#F0EDE4]">
+                    <div className="w-full rounded-xl border border-white/10 bg-[#1B1B1B] p-4">
+                      <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
+                        <span className="font-mono text-[10px] font-semibold text-[#F0EDE4]">
                           Organic Index
                         </span>
-                        <span className="font-mono text-[10px] font-semibold text-[#0A0A0A] dark:text-[#E9CA32]">
+                        <span className="font-mono text-[10px] font-semibold text-[#E9CA32]">
                           +240%
                         </span>
                       </div>
@@ -194,7 +194,7 @@ export default function Work() {
                             className={`flex-1 rounded-sm ${
                               idx === 5
                                 ? 'bg-[#E9CA32]'
-                                : 'bg-[#0A0A0A]/20 dark:bg-[#414141]'
+                                : 'bg-[#414141]'
                             }`}
                             style={{ height: `${heightPct}%` }}
                           />
@@ -205,25 +205,25 @@ export default function Work() {
                 </div>
 
                 {/* Bottom Title & Lead Row */}
-                <div className="relative z-10 border-t border-[#0A0A0A]/10 dark:border-[#414141]/55 bg-white dark:bg-[#111111] p-4 sm:p-5 flex items-center justify-between gap-3">
+                <div className="relative z-10 border-t border-[#414141]/55 bg-[#111111] p-4 sm:p-5 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <Image
                       src={project.leadAvatar}
                       alt={project.leadName}
                       width={32}
                       height={32}
-                      className="h-8 w-8 rounded-full object-cover ring-1 ring-[#0A0A0A]/10 dark:ring-white/15"
+                      className="h-8 w-8 rounded-full object-cover ring-1 ring-white/15"
                     />
                     <div>
-                      <h3 className="text-xs sm:text-sm font-semibold text-[#0A0A0A] dark:text-[#F0EDE4]">
+                      <h3 className="text-xs sm:text-sm font-semibold text-[#F0EDE4]">
                         {project.title}
                       </h3>
-                      <p className="text-[11px] text-[#414141] dark:text-[#F0EDE4]/55">
+                      <p className="text-[11px] text-[#F0EDE4]/55">
                         {project.category}
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#414141] dark:text-[#E9CA32] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-4 w-4 text-[#E9CA32] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </div>
             ))}
